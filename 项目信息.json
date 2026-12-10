@@ -1,0 +1,54 @@
+{
+  "app": {
+    "ad_position_id_list": [],
+    "app_customer_email": "litaor_dev@163.com",
+    "app_id": "6823523482",
+    "app_name": "翻译软件",
+    "app_name_en": "translate APP",
+    "design_md_name": "",
+    "developer": "litao",
+    "family_id": "ridel",
+    "ip": "47.237.114.146",
+    "is_test": 0,
+    "is_topon_oversea": 1,
+    "is_upload_to_appstore": 0,
+    "latest_version": "1.0.0 (待同步)",
+    "privacy_url": "https://oneridelt.xyz/fanyiruanjian/privacy.html",
+    "requirement_name": "",
+    "requirements_path": "",
+    "sku": "com.random.applications.unique",
+    "subscription": 1,
+    "subscription_share_group": "group.com.litao.ridel",
+    "topon_app_id": "",
+    "topon_app_key": "",
+    "topon_enable": 0,
+    "youmeng_key": "6afad0236545637cd669563e"
+  },
+  "icon": {
+    "category": "参考,翻译",
+    "icon_name": "Reference_Translator_litao",
+    "icon_url": "http://121.41.113.67:8099/api/static/file/uploaded_icon/73e942b5eda87286d302c59e13d3f796_1795765894.jpg"
+  },
+  "subscriptions": [
+    {
+      "subscription_id": 2807,
+      "subscription_name": "Weekly Pro",
+      "product_id": "com.random.applications.unique.week.ridel",
+      "price": "7.99",
+      "duration": "THREE_DAYS",
+      "is_onboarding": 0,
+      "is_default": 0,
+      "type": ""
+    },
+    {
+      "subscription_id": 2808,
+      "subscription_name": "Yearly Pro",
+      "product_id": "com.random.applications.unique.year.ridel",
+      "price": "39.99",
+      "duration": "",
+      "is_onboarding": 0,
+      "is_default": 0,
+      "type": ""
+    }
+  ]
+}
