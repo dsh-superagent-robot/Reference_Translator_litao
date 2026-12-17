@@ -1,0 +1,6 @@
+POST /common/security/third-party/config/deepseek
+decrypt=AES-256-CBC, first32=key, first16(iv), base64, PKCS7
+response code=0 msg=请求成功
+provider=https://api.weimeta.cn/v1/chat/completions
+model=deepseek-v4-1-flash-261017
+apiKey=<redacted length=51>

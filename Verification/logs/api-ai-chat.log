@@ -1,0 +1,5 @@
+POST https://api.weimeta.cn/v1/chat/completions
+model=deepseek-v4-1-flash-261017 stream=false max_tokens=512
+finish_reason=stop
+content=翻译是把一种语言所表达的意义用另一种语言准确、通顺地重新表达出来的活动。
+reasoning_chars=117 content_chars=36

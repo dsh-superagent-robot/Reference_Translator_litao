@@ -1,0 +1,5 @@
+POST http://47.237.114.146:8089/huoshan/common/request
+action=TranslateText version=2020-06-01 target=zh
+response code=0
+translation=你好世界
+detectedSource=en

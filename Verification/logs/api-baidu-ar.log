@@ -1,0 +1,6 @@
+POST https://fanyi-api.baidu.com/ait/api/picture/translate (paste=2)
+top_from=en top_to=zh blocks=1
+block0_src=Hello world Good morning
+block0_dst=你好，世界，早上好
+block0_points=[{"x": 36, "y": 74}, {"x": 455, "y": 74}, {"x": 455, "y": 206}, {"x": 36, "y": 206}]
+block0_paste_chars=20868

@@ -1,0 +1,16 @@
+Analyzing dependencies
+Downloading dependencies
+Installing GTMSessionFetcher (3.5.0)
+Installing GoogleDataTransport (10.1.1)
+Installing GoogleMLKit (8.0.0)
+Installing GoogleToolboxForMac (4.2.1)
+Installing GoogleUtilities (8.1.5)
+Installing MLKitCommon (13.0.0)
+Installing MLKitNaturalLanguage (9.0.0)
+Installing MLKitTranslate (7.0.0)
+Installing PromisesObjC (2.4.1)
+Installing SSZipArchive (2.6.0)
+Installing nanopb (3.30910.0)
+Generating Pods project
+Integrating client project
+Pod installation complete! There are 2 dependencies from the Podfile and 12 total pods installed.

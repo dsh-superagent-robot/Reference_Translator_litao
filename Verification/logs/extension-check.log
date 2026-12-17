@@ -1,0 +1,1 @@
+{"version": 1, "status": "passed", "app": "DerivedData/Build/Products/Release-iphoneos/Reference_Translator_litao.app", "mainBundleId": "com.random.applications.unique", "expectedMainBundleId": "com.random.applications.unique", "mainDeviceFamily": [1], "extensions": [], "errors": []}

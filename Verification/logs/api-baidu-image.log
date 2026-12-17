@@ -1,0 +1,5 @@
+POST https://fanyi-api.baidu.com/api/trans/sdk/picture?from=auto&to=zh&paste=1&needIntervene=0 (multipart)
+error_code=0 error_msg=success
+sumSrc=Hello world Good morning
+sumDst=你好，世界，早上好
+pasteImg_chars=21392

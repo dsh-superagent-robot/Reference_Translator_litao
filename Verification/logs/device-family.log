@@ -1,0 +1,11 @@
+Simulator app: DerivedData/Build/Products/Debug-iphonesimulator/Reference_Translator_litao.app
+Main bundle: com.random.applications.unique
+UIDeviceFamily: [1]
+TARGETED_DEVICE_FAMILY (project.yml base and app target): "1"
+Embedded App Extensions: none
+
+Device app: DerivedData/Build/Products/Release-iphoneos/Reference_Translator_litao.app
+Main bundle: com.random.applications.unique
+UIDeviceFamily: [1]
+Embedded App Extensions: none
+Embedded MLKit frameworks present: yes

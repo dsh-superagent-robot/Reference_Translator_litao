@@ -1,0 +1,751 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0AC015A1AC916B8686DB8376 /* RTUpdateResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19788FB780721DC045621846 /* RTUpdateResult.swift */; };
+		0AE85BDAFB0DE68EBD0DDDE6 /* RTConversationScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6AA0F8453D30F0CDB2F756F /* RTConversationScreen.swift */; };
+		0BE7E636528A8C425FEB140E /* RTARCameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60A902F8B67A194508E377A1 /* RTARCameraView.swift */; };
+		15BB7620AACB9102D47E2A8B /* RTPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2170CBB07D387A820B869A2 /* RTPreferences.swift */; };
+		2105C3109B9CA9B136A66C57 /* RTFeatureMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D374DA0F4D24B2742881E80 /* RTFeatureMessage.swift */; };
+		221FC6FC5CA8097DDC5AB08B /* RTHuoshanClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C92B6DFD91FE41636BD5DFDC /* RTHuoshanClient.swift */; };
+		27A2A4B22D3420C4CC644EDC /* RTARImageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85BDF723B92FCEE46A921D43 /* RTARImageService.swift */; };
+		29B088188593AB0B9EF24426 /* Pods_Reference_Translator_litao.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE707ED835F569389E0C1CCC /* Pods_Reference_Translator_litao.framework */; };
+		2A3EDA07C3743326AA6CF1F9 /* RTNetworkSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 804ACFFA6AC0928F3194F28C /* RTNetworkSupport.swift */; };
+		2B58F0B0BEEAE80D7A05DAC4 /* RTFeatureAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 727BF07DC4CBC4A88A337C7D /* RTFeatureAPI.swift */; };
+		2FD51897A5D208C7A463A6D2 /* RTLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92E6A3EBF0A2D32DC1830ECB /* RTLanguage.swift */; };
+		3F5685BDAE433C0BA60D7F5D /* RTOfflineTranslationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E47322090AE2FD44F6EC8DF6 /* RTOfflineTranslationService.swift */; };
+		4008E035145DBFF9C40E328C /* RTUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EA09AA19ED4ABACBA536A1D /* RTUITests.swift */; };
+		4CED79CE40A3170E5A88772B /* RTSoundEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EE440BF5C05FD31E60F61E4 /* RTSoundEffects.swift */; };
+		4E9350CC8093B257070D6071 /* RTRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B4604DA6A9FDDF745666AD9 /* RTRecord.swift */; };
+		5303659B1BA2650E085F7162 /* RTCameraScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 614FDA4671377D921388F042 /* RTCameraScreen.swift */; };
+		53C35425B0F3DE1EE2833D3E /* RTAppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B9A51078D8894290AABAFDC /* RTAppIntents.swift */; };
+		548CF1232FE30A904942AD31 /* RTChange.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50766317B5A19C8E9B3D3EF2 /* RTChange.swift */; };
+		6CAC93AE13AB5A38E4A23975 /* RTBaiduClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C090B44F890686DACA0D09C0 /* RTBaiduClient.swift */; };
+		70BBDE70B0CC5A478CAEAD33 /* RTFileStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ECF029A48B8494CD443E3A7 /* RTFileStorage.swift */; };
+		74B3FB1F0152C45EEBC5EA22 /* RTOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25CB6D170ECE6342B2D1CA1C /* RTOnboardingView.swift */; };
+		78B78548BA652D79396D37E1 /* RTSpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28BBFD0B5CFF2028B9E215AF /* RTSpeechService.swift */; };
+		7E336FFBE8B25A8B32F3E602 /* RTMessageWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D4205712EE4E21507353BB1 /* RTMessageWorkspace.swift */; };
+		82DD9635DD38CA46395ABEBE /* RTEditRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF02A7FEB7EA9D34391701F4 /* RTEditRules.swift */; };
+		83917A411888F70B02901E76 /* Reference_Translator_litaoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C875F6EF7C6B9924DD48830 /* Reference_Translator_litaoApp.swift */; };
+		85FFD8ED0E6C8CB2EAA02FAC /* RTAssembly.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFE466DCCB5030239AC41382 /* RTAssembly.swift */; };
+		8CF591E8DABA20D60685ABED /* RTRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BD07A8B45B8198FE6EEAE97 /* RTRepository.swift */; };
+		9412DBE8A45BA61FA3D26D7A /* RTPDFExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F590DE4BBDC974A792393CB /* RTPDFExporter.swift */; };
+		962B71E2FF8575FA652CFB48 /* RTSettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD002D55DECEDCFD072E3BDF /* RTSettingsScreen.swift */; };
+		9E173E6F25CBD7237F173AA4 /* RTARTranslationScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD6832C8E5E0C235EA1D5953 /* RTARTranslationScreen.swift */; };
+		AE9DC2FC791B26C99ECB6C63 /* RTAppError.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80D98EBF702938E0327ED52 /* RTAppError.swift */; };
+		B22F6B3DE87B0857FDAF1BBD /* RTTTSService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2DDF8AA5BB9E3FF77589F72 /* RTTTSService.swift */; };
+		BACE6E364CD8F2500078F389 /* RTSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCA957C22B9AF2DAD725A8ED /* RTSnapshot.swift */; };
+		BE533F90F2B48F1A6DFA6C73 /* RTStoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DA481672AB331A652ED634E /* RTStoreManager.swift */; };
+		C048D6AE40209CF13F2D29D3 /* RTDiskEnvelope.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B3711603573A5CFFF669C60 /* RTDiskEnvelope.swift */; };
+		C4F09D05591E539CC68D0FFE /* RTTranslateScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF4B0AD023D2533C74F0C2EA /* RTTranslateScreen.swift */; };
+		C72A24467E2C3F8E3967B7B9 /* RTTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78E235B4EF5D6416430A5640 /* RTTheme.swift */; };
+		DE25C6C1B1B73F9A570D50DD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 545D7915ED3B85167B88F9B7 /* Assets.xcassets */; };
+		E41765FD70639B1AC6BAA594 /* RTChatScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06E562B683C617A6A8D2AE84 /* RTChatScreen.swift */; };
+		E4F4CACF6D99E29BF362FF30 /* RTAIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 286B9E5C63C6698AEEB1AC8E /* RTAIClient.swift */; };
+		E6A628E23315C07E347F325A /* RTHistoryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD7374957F78FFF378C1B6AA /* RTHistoryScreen.swift */; };
+		E7800889E65C880D68A61400 /* RTFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6993F8FFEFE811D9D1E6B2AF /* RTFeature.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3CF11B0EE4CF600F74B0D828 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F41F9718216B25683BE64F03 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BA82AFB7222C4E973CD5798E;
+			remoteInfo = Reference_Translator_litao;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		06E562B683C617A6A8D2AE84 /* RTChatScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTChatScreen.swift; sourceTree = "<group>"; };
+		0B3711603573A5CFFF669C60 /* RTDiskEnvelope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTDiskEnvelope.swift; sourceTree = "<group>"; };
+		0BD07A8B45B8198FE6EEAE97 /* RTRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTRepository.swift; sourceTree = "<group>"; };
+		0D374DA0F4D24B2742881E80 /* RTFeatureMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTFeatureMessage.swift; sourceTree = "<group>"; };
+		0FB65377B9792BE7DF8BE05F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		19788FB780721DC045621846 /* RTUpdateResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTUpdateResult.swift; sourceTree = "<group>"; };
+		25CB6D170ECE6342B2D1CA1C /* RTOnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTOnboardingView.swift; sourceTree = "<group>"; };
+		286B9E5C63C6698AEEB1AC8E /* RTAIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTAIClient.swift; sourceTree = "<group>"; };
+		28BBFD0B5CFF2028B9E215AF /* RTSpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTSpeechService.swift; sourceTree = "<group>"; };
+		3B9A51078D8894290AABAFDC /* RTAppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTAppIntents.swift; sourceTree = "<group>"; };
+		4EE440BF5C05FD31E60F61E4 /* RTSoundEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTSoundEffects.swift; sourceTree = "<group>"; };
+		4F590DE4BBDC974A792393CB /* RTPDFExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTPDFExporter.swift; sourceTree = "<group>"; };
+		50766317B5A19C8E9B3D3EF2 /* RTChange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTChange.swift; sourceTree = "<group>"; };
+		545D7915ED3B85167B88F9B7 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5C875F6EF7C6B9924DD48830 /* Reference_Translator_litaoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reference_Translator_litaoApp.swift; sourceTree = "<group>"; };
+		5DA481672AB331A652ED634E /* RTStoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTStoreManager.swift; sourceTree = "<group>"; };
+		60A902F8B67A194508E377A1 /* RTARCameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTARCameraView.swift; sourceTree = "<group>"; };
+		614FDA4671377D921388F042 /* RTCameraScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTCameraScreen.swift; sourceTree = "<group>"; };
+		6993F8FFEFE811D9D1E6B2AF /* RTFeature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTFeature.swift; sourceTree = "<group>"; };
+		6ECF029A48B8494CD443E3A7 /* RTFileStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTFileStorage.swift; sourceTree = "<group>"; };
+		727BF07DC4CBC4A88A337C7D /* RTFeatureAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTFeatureAPI.swift; sourceTree = "<group>"; };
+		78E235B4EF5D6416430A5640 /* RTTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTTheme.swift; sourceTree = "<group>"; };
+		7D4205712EE4E21507353BB1 /* RTMessageWorkspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTMessageWorkspace.swift; sourceTree = "<group>"; };
+		7EA09AA19ED4ABACBA536A1D /* RTUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTUITests.swift; sourceTree = "<group>"; };
+		804ACFFA6AC0928F3194F28C /* RTNetworkSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTNetworkSupport.swift; sourceTree = "<group>"; };
+		85BDF723B92FCEE46A921D43 /* RTARImageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTARImageService.swift; sourceTree = "<group>"; };
+		87FDF06D0F233E7E4AF380A6 /* Pods-Reference_Translator_litao.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Reference_Translator_litao.release.xcconfig"; path = "Target Support Files/Pods-Reference_Translator_litao/Pods-Reference_Translator_litao.release.xcconfig"; sourceTree = "<group>"; };
+		88075FD2E0774FBA1336BC5C /* Reference_Translator_litaoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = Reference_Translator_litaoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8924C885ED39BA5F9DA5DC95 /* Reference_Translator_litao.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Reference_Translator_litao.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8B4604DA6A9FDDF745666AD9 /* RTRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTRecord.swift; sourceTree = "<group>"; };
+		92E6A3EBF0A2D32DC1830ECB /* RTLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTLanguage.swift; sourceTree = "<group>"; };
+		A2170CBB07D387A820B869A2 /* RTPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTPreferences.swift; sourceTree = "<group>"; };
+		A2DDF8AA5BB9E3FF77589F72 /* RTTTSService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTTTSService.swift; sourceTree = "<group>"; };
+		AE4DA9B93C6AC509C8755FC8 /* Pods-Reference_Translator_litao.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Reference_Translator_litao.debug.xcconfig"; path = "Target Support Files/Pods-Reference_Translator_litao/Pods-Reference_Translator_litao.debug.xcconfig"; sourceTree = "<group>"; };
+		BD002D55DECEDCFD072E3BDF /* RTSettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTSettingsScreen.swift; sourceTree = "<group>"; };
+		BD6832C8E5E0C235EA1D5953 /* RTARTranslationScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTARTranslationScreen.swift; sourceTree = "<group>"; };
+		C090B44F890686DACA0D09C0 /* RTBaiduClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTBaiduClient.swift; sourceTree = "<group>"; };
+		C92B6DFD91FE41636BD5DFDC /* RTHuoshanClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTHuoshanClient.swift; sourceTree = "<group>"; };
+		CD7374957F78FFF378C1B6AA /* RTHistoryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTHistoryScreen.swift; sourceTree = "<group>"; };
+		CFE466DCCB5030239AC41382 /* RTAssembly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTAssembly.swift; sourceTree = "<group>"; };
+		DCA957C22B9AF2DAD725A8ED /* RTSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTSnapshot.swift; sourceTree = "<group>"; };
+		DF02A7FEB7EA9D34391701F4 /* RTEditRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTEditRules.swift; sourceTree = "<group>"; };
+		DF4B0AD023D2533C74F0C2EA /* RTTranslateScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTTranslateScreen.swift; sourceTree = "<group>"; };
+		E47322090AE2FD44F6EC8DF6 /* RTOfflineTranslationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTOfflineTranslationService.swift; sourceTree = "<group>"; };
+		E6AA0F8453D30F0CDB2F756F /* RTConversationScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTConversationScreen.swift; sourceTree = "<group>"; };
+		E80D98EBF702938E0327ED52 /* RTAppError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTAppError.swift; sourceTree = "<group>"; };
+		FE707ED835F569389E0C1CCC /* Pods_Reference_Translator_litao.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Reference_Translator_litao.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3F660FF9579B1882F3CA025C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				29B088188593AB0B9EF24426 /* Pods_Reference_Translator_litao.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		112F344AB0206DC728683269 /* ApplicationRoot */ = {
+			isa = PBXGroup;
+			children = (
+				5C875F6EF7C6B9924DD48830 /* Reference_Translator_litaoApp.swift */,
+				3B9A51078D8894290AABAFDC /* RTAppIntents.swift */,
+				CFE466DCCB5030239AC41382 /* RTAssembly.swift */,
+			);
+			path = ApplicationRoot;
+			sourceTree = "<group>";
+		};
+		26E5DBFF271A4067F993D381 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				0B3711603573A5CFFF669C60 /* RTDiskEnvelope.swift */,
+				6ECF029A48B8494CD443E3A7 /* RTFileStorage.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		2FF04EBA6F9AFEAC641D3FA2 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				286B9E5C63C6698AEEB1AC8E /* RTAIClient.swift */,
+				85BDF723B92FCEE46A921D43 /* RTARImageService.swift */,
+				C090B44F890686DACA0D09C0 /* RTBaiduClient.swift */,
+				C92B6DFD91FE41636BD5DFDC /* RTHuoshanClient.swift */,
+				804ACFFA6AC0928F3194F28C /* RTNetworkSupport.swift */,
+				E47322090AE2FD44F6EC8DF6 /* RTOfflineTranslationService.swift */,
+				4EE440BF5C05FD31E60F61E4 /* RTSoundEffects.swift */,
+				28BBFD0B5CFF2028B9E215AF /* RTSpeechService.swift */,
+				5DA481672AB331A652ED634E /* RTStoreManager.swift */,
+				A2DDF8AA5BB9E3FF77589F72 /* RTTTSService.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		4348E05A375000E3C12E27B9 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				FE707ED835F569389E0C1CCC /* Pods_Reference_Translator_litao.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		4D00584F70F27FC82A923330 /* UpdateFunctions */ = {
+			isa = PBXGroup;
+			children = (
+				19788FB780721DC045621846 /* RTUpdateResult.swift */,
+			);
+			path = UpdateFunctions;
+			sourceTree = "<group>";
+		};
+		4E252CE0E367F7BC901CF33E /* Messages */ = {
+			isa = PBXGroup;
+			children = (
+				0D374DA0F4D24B2742881E80 /* RTFeatureMessage.swift */,
+			);
+			path = Messages;
+			sourceTree = "<group>";
+		};
+		6048CE9E6ED4A5C0DAF37418 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				7EA09AA19ED4ABACBA536A1D /* RTUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		7B0174839D3CB4B55401CE0A /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				AE4DA9B93C6AC509C8755FC8 /* Pods-Reference_Translator_litao.debug.xcconfig */,
+				87FDF06D0F233E7E4AF380A6 /* Pods-Reference_Translator_litao.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		8ABCBFD405D88F2DA2982DE7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8924C885ED39BA5F9DA5DC95 /* Reference_Translator_litao.app */,
+				88075FD2E0774FBA1336BC5C /* Reference_Translator_litaoUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8B406E78366F2C298A3CFE39 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				112F344AB0206DC728683269 /* ApplicationRoot */,
+				AD0EE9847BF8F75471163A7C /* BusinessModels */,
+				4E252CE0E367F7BC901CF33E /* Messages */,
+				2FF04EBA6F9AFEAC641D3FA2 /* Networking */,
+				26E5DBFF271A4067F993D381 /* Persistence */,
+				CBB4F698CEFFFB06CC3C43C0 /* Presentation */,
+				B27610C2B56297C323C9B0D1 /* Resources */,
+				B574D588222545E6EC240F8A /* RuntimeCommands */,
+				4D00584F70F27FC82A923330 /* UpdateFunctions */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		AD0EE9847BF8F75471163A7C /* BusinessModels */ = {
+			isa = PBXGroup;
+			children = (
+				E80D98EBF702938E0327ED52 /* RTAppError.swift */,
+				50766317B5A19C8E9B3D3EF2 /* RTChange.swift */,
+				DF02A7FEB7EA9D34391701F4 /* RTEditRules.swift */,
+				727BF07DC4CBC4A88A337C7D /* RTFeatureAPI.swift */,
+				92E6A3EBF0A2D32DC1830ECB /* RTLanguage.swift */,
+				A2170CBB07D387A820B869A2 /* RTPreferences.swift */,
+				8B4604DA6A9FDDF745666AD9 /* RTRecord.swift */,
+				0BD07A8B45B8198FE6EEAE97 /* RTRepository.swift */,
+				DCA957C22B9AF2DAD725A8ED /* RTSnapshot.swift */,
+			);
+			path = BusinessModels;
+			sourceTree = "<group>";
+		};
+		B111AAC69916ED410A2AE50C = {
+			isa = PBXGroup;
+			children = (
+				8B406E78366F2C298A3CFE39 /* Sources */,
+				6048CE9E6ED4A5C0DAF37418 /* UITests */,
+				8ABCBFD405D88F2DA2982DE7 /* Products */,
+				7B0174839D3CB4B55401CE0A /* Pods */,
+				4348E05A375000E3C12E27B9 /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		B27610C2B56297C323C9B0D1 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				545D7915ED3B85167B88F9B7 /* Assets.xcassets */,
+				0FB65377B9792BE7DF8BE05F /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B574D588222545E6EC240F8A /* RuntimeCommands */ = {
+			isa = PBXGroup;
+			children = (
+				6993F8FFEFE811D9D1E6B2AF /* RTFeature.swift */,
+			);
+			path = RuntimeCommands;
+			sourceTree = "<group>";
+		};
+		CBB4F698CEFFFB06CC3C43C0 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				60A902F8B67A194508E377A1 /* RTARCameraView.swift */,
+				BD6832C8E5E0C235EA1D5953 /* RTARTranslationScreen.swift */,
+				614FDA4671377D921388F042 /* RTCameraScreen.swift */,
+				06E562B683C617A6A8D2AE84 /* RTChatScreen.swift */,
+				E6AA0F8453D30F0CDB2F756F /* RTConversationScreen.swift */,
+				CD7374957F78FFF378C1B6AA /* RTHistoryScreen.swift */,
+				7D4205712EE4E21507353BB1 /* RTMessageWorkspace.swift */,
+				25CB6D170ECE6342B2D1CA1C /* RTOnboardingView.swift */,
+				4F590DE4BBDC974A792393CB /* RTPDFExporter.swift */,
+				BD002D55DECEDCFD072E3BDF /* RTSettingsScreen.swift */,
+				78E235B4EF5D6416430A5640 /* RTTheme.swift */,
+				DF4B0AD023D2533C74F0C2EA /* RTTranslateScreen.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BA82AFB7222C4E973CD5798E /* Reference_Translator_litao */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D5F8385953E8453F32F351F5 /* Build configuration list for PBXNativeTarget "Reference_Translator_litao" */;
+			buildPhases = (
+				669BA9746D23BAFF9A5F7957 /* [CP] Check Pods Manifest.lock */,
+				7AEFB710BD96E21C7E3E9BFF /* Sources */,
+				32A80C07CC41EAE17FBCFC26 /* Resources */,
+				3F660FF9579B1882F3CA025C /* Frameworks */,
+				BB15A2F5018D8EC8F618A9B2 /* [CP] Embed Pods Frameworks */,
+				010612731ED7C08A3167F761 /* [CP] Copy Pods Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Reference_Translator_litao;
+			productName = Reference_Translator_litao;
+			productReference = 8924C885ED39BA5F9DA5DC95 /* Reference_Translator_litao.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E8AAC51D6B597057DEF3F11A /* Reference_Translator_litaoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F8066856E465075EBE8A19FD /* Build configuration list for PBXNativeTarget "Reference_Translator_litaoUITests" */;
+			buildPhases = (
+				F6D34647AF5D347375152123 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BBE77BADE96F7FD4CC86A28B /* PBXTargetDependency */,
+			);
+			name = Reference_Translator_litaoUITests;
+			productName = Reference_Translator_litaoUITests;
+			productReference = 88075FD2E0774FBA1336BC5C /* Reference_Translator_litaoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F41F9718216B25683BE64F03 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					BA82AFB7222C4E973CD5798E = {
+						ProvisioningStyle = Automatic;
+					};
+					E8AAC51D6B597057DEF3F11A = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = BA82AFB7222C4E973CD5798E;
+					};
+				};
+			};
+			buildConfigurationList = 895169E88CC4AB6BE2A74EAF /* Build configuration list for PBXProject "Reference_Translator_litao" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = B111AAC69916ED410A2AE50C;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8ABCBFD405D88F2DA2982DE7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BA82AFB7222C4E973CD5798E /* Reference_Translator_litao */,
+				E8AAC51D6B597057DEF3F11A /* Reference_Translator_litaoUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		32A80C07CC41EAE17FBCFC26 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DE25C6C1B1B73F9A570D50DD /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		010612731ED7C08A3167F761 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Reference_Translator_litao/Pods-Reference_Translator_litao-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Reference_Translator_litao/Pods-Reference_Translator_litao-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Reference_Translator_litao/Pods-Reference_Translator_litao-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		669BA9746D23BAFF9A5F7957 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-Reference_Translator_litao-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		BB15A2F5018D8EC8F618A9B2 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Reference_Translator_litao/Pods-Reference_Translator_litao-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Reference_Translator_litao/Pods-Reference_Translator_litao-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Reference_Translator_litao/Pods-Reference_Translator_litao-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7AEFB710BD96E21C7E3E9BFF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E4F4CACF6D99E29BF362FF30 /* RTAIClient.swift in Sources */,
+				0BE7E636528A8C425FEB140E /* RTARCameraView.swift in Sources */,
+				27A2A4B22D3420C4CC644EDC /* RTARImageService.swift in Sources */,
+				9E173E6F25CBD7237F173AA4 /* RTARTranslationScreen.swift in Sources */,
+				AE9DC2FC791B26C99ECB6C63 /* RTAppError.swift in Sources */,
+				53C35425B0F3DE1EE2833D3E /* RTAppIntents.swift in Sources */,
+				85FFD8ED0E6C8CB2EAA02FAC /* RTAssembly.swift in Sources */,
+				6CAC93AE13AB5A38E4A23975 /* RTBaiduClient.swift in Sources */,
+				5303659B1BA2650E085F7162 /* RTCameraScreen.swift in Sources */,
+				548CF1232FE30A904942AD31 /* RTChange.swift in Sources */,
+				E41765FD70639B1AC6BAA594 /* RTChatScreen.swift in Sources */,
+				0AE85BDAFB0DE68EBD0DDDE6 /* RTConversationScreen.swift in Sources */,
+				C048D6AE40209CF13F2D29D3 /* RTDiskEnvelope.swift in Sources */,
+				82DD9635DD38CA46395ABEBE /* RTEditRules.swift in Sources */,
+				E7800889E65C880D68A61400 /* RTFeature.swift in Sources */,
+				2B58F0B0BEEAE80D7A05DAC4 /* RTFeatureAPI.swift in Sources */,
+				2105C3109B9CA9B136A66C57 /* RTFeatureMessage.swift in Sources */,
+				70BBDE70B0CC5A478CAEAD33 /* RTFileStorage.swift in Sources */,
+				E6A628E23315C07E347F325A /* RTHistoryScreen.swift in Sources */,
+				221FC6FC5CA8097DDC5AB08B /* RTHuoshanClient.swift in Sources */,
+				2FD51897A5D208C7A463A6D2 /* RTLanguage.swift in Sources */,
+				7E336FFBE8B25A8B32F3E602 /* RTMessageWorkspace.swift in Sources */,
+				2A3EDA07C3743326AA6CF1F9 /* RTNetworkSupport.swift in Sources */,
+				3F5685BDAE433C0BA60D7F5D /* RTOfflineTranslationService.swift in Sources */,
+				74B3FB1F0152C45EEBC5EA22 /* RTOnboardingView.swift in Sources */,
+				9412DBE8A45BA61FA3D26D7A /* RTPDFExporter.swift in Sources */,
+				15BB7620AACB9102D47E2A8B /* RTPreferences.swift in Sources */,
+				4E9350CC8093B257070D6071 /* RTRecord.swift in Sources */,
+				8CF591E8DABA20D60685ABED /* RTRepository.swift in Sources */,
+				962B71E2FF8575FA652CFB48 /* RTSettingsScreen.swift in Sources */,
+				BACE6E364CD8F2500078F389 /* RTSnapshot.swift in Sources */,
+				4CED79CE40A3170E5A88772B /* RTSoundEffects.swift in Sources */,
+				78B78548BA652D79396D37E1 /* RTSpeechService.swift in Sources */,
+				BE533F90F2B48F1A6DFA6C73 /* RTStoreManager.swift in Sources */,
+				B22F6B3DE87B0857FDAF1BBD /* RTTTSService.swift in Sources */,
+				C72A24467E2C3F8E3967B7B9 /* RTTheme.swift in Sources */,
+				C4F09D05591E539CC68D0FFE /* RTTranslateScreen.swift in Sources */,
+				0AC015A1AC916B8686DB8376 /* RTUpdateResult.swift in Sources */,
+				83917A411888F70B02901E76 /* Reference_Translator_litaoApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F6D34647AF5D347375152123 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4008E035145DBFF9C40E328C /* RTUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BBE77BADE96F7FD4CC86A28B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BA82AFB7222C4E973CD5798E /* Reference_Translator_litao */;
+			targetProxy = 3CF11B0EE4CF600F74B0D828 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		01C0A66171703392C5516B2D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.random.applications.unique.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Reference_Translator_litao;
+			};
+			name = Release;
+		};
+		19187E059127F5A006BE42C1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 87FDF06D0F233E7E4AF380A6 /* Pods-Reference_Translator_litao.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-AlternateBlue AppIcon-AlternateSunset";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sources/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		335DE3480E11D6D762ADDA3B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_KEY_CFBundleVersion = "$(CURRENT_PROJECT_VERSION)";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.random.applications.unique;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		629B52464E82D9ED971BF860 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_KEY_CFBundleVersion = "$(CURRENT_PROJECT_VERSION)";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.random.applications.unique;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		90AA097DD71E11AE16BDA044 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AE4DA9B93C6AC509C8755FC8 /* Pods-Reference_Translator_litao.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-AlternateBlue AppIcon-AlternateSunset";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sources/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B8D721FC0D2A075ED686D191 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.random.applications.unique.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Reference_Translator_litao;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		895169E88CC4AB6BE2A74EAF /* Build configuration list for PBXProject "Reference_Translator_litao" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				629B52464E82D9ED971BF860 /* Debug */,
+				335DE3480E11D6D762ADDA3B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D5F8385953E8453F32F351F5 /* Build configuration list for PBXNativeTarget "Reference_Translator_litao" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90AA097DD71E11AE16BDA044 /* Debug */,
+				19187E059127F5A006BE42C1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F8066856E465075EBE8A19FD /* Build configuration list for PBXNativeTarget "Reference_Translator_litaoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B8D721FC0D2A075ED686D191 /* Debug */,
+				01C0A66171703392C5516B2D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F41F9718216B25683BE64F03 /* Project object */;
+}
