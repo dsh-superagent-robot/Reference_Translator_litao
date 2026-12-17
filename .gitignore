@@ -17,3 +17,8 @@ Pods/
 **/Pods/
 Podfile.lock
 **/Podfile.lock
+
+# Factory project defaults
+/build/
+/DerivedData/
+/AGENTS.md
