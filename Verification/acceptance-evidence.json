@@ -1,0 +1,400 @@
+{
+  "sourceCommit": "0a658cb6b708e16ace3830efd6d1034eedac7a30",
+  "checks": [
+    {
+      "id": "build-simulator",
+      "kind": "build",
+      "requirement": "项目可构建（iOS 模拟器）",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/build-simulator.log"
+      ]
+    },
+    {
+      "id": "build-device-mlkit",
+      "kind": "build",
+      "requirement": "Google ML Kit 8.0.0 离线依赖在 iPhoneOS 设备构建中解析、链接成功",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/build-device.log",
+        "Verification/logs/pod-install.log"
+      ]
+    },
+    {
+      "id": "deps-pods",
+      "kind": "build",
+      "requirement": "指定 CocoaPods 依赖安装（GoogleMLKit/Translate 8.0.0、CryptoSwift 1.8.4）",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/pod-install.log",
+        "Podfile"
+      ]
+    },
+    {
+      "id": "route-text",
+      "kind": "route",
+      "requirement": "文本翻译入口与在线翻译链路",
+      "entry": "首页「文本翻译」",
+      "expectedTarget": "文本翻译页并展示译文",
+      "observedTarget": "文本翻译页展示在线译文",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/ui-tests.log",
+        "Verification/screenshots/translate.png"
+      ]
+    },
+    {
+      "id": "route-camera",
+      "kind": "route",
+      "requirement": "相机入口与权限/设备不可用状态",
+      "entry": "首页「拍照翻译」",
+      "expectedTarget": "相机取景页",
+      "observedTarget": "相机页显示设备/权限状态（模拟器无摄像头）",
+      "status": "passed",
+      "evidence": [
+        "Verification/screenshots/camera.png"
+      ]
+    },
+    {
+      "id": "route-ar",
+      "kind": "route",
+      "requirement": "实时 AR 入口与不支持设备提示",
+      "entry": "首页「实时 AR」",
+      "expectedTarget": "AR 实时翻译页",
+      "observedTarget": "AR 页显示不支持提示并可返回",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/ui-tests.log",
+        "Verification/screenshots/ar.png"
+      ]
+    },
+    {
+      "id": "route-chat",
+      "kind": "route",
+      "requirement": "AI 对话入口与流式回答",
+      "entry": "首页「AI 对话」",
+      "expectedTarget": "聊天空态并可发送",
+      "observedTarget": "返回有效中文回答",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/ui-tests.log",
+        "Verification/logs/api-ai-chat.log"
+      ]
+    },
+    {
+      "id": "route-conversation",
+      "kind": "route",
+      "requirement": "对话翻译入口与模式选择",
+      "entry": "首页「对话翻译」",
+      "expectedTarget": "对话翻译页",
+      "observedTarget": "对话翻译页与模式选择",
+      "status": "passed",
+      "evidence": [
+        "Verification/screenshots/chat.png",
+        "Verification/logs/ui-tests.log"
+      ]
+    },
+    {
+      "id": "route-history",
+      "kind": "route",
+      "requirement": "历史/收藏列表、空态与分类切换",
+      "entry": "首页「历史记录」",
+      "expectedTarget": "历史列表与收藏切换",
+      "observedTarget": "历史列表与收藏空态切换正常",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/ui-tests.log",
+        "Verification/screenshots/history.png"
+      ]
+    },
+    {
+      "id": "route-reading",
+      "kind": "route",
+      "requirement": "阅读模式与含义展示",
+      "entry": "历史记录行",
+      "expectedTarget": "阅读模式",
+      "observedTarget": "阅读模式展示原文、译文与含义",
+      "status": "passed",
+      "evidence": [
+        "Verification/screenshots/reading.png"
+      ]
+    },
+    {
+      "id": "route-settings",
+      "kind": "route",
+      "requirement": "设置页入口与分组",
+      "entry": "首页齿轮/侧边栏「设置」",
+      "expectedTarget": "设置页",
+      "observedTarget": "设置页分组与行入口",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/ui-tests.log",
+        "Verification/screenshots/settings.png"
+      ]
+    },
+    {
+      "id": "route-paywall",
+      "kind": "route",
+      "requirement": "会员中心订阅页全屏且可关闭",
+      "entry": "设置「升级 Pro 会员」",
+      "expectedTarget": "全屏订阅页",
+      "observedTarget": "全屏订阅页，关闭返回设置",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/ui-tests.log",
+        "Verification/screenshots/paywall.png"
+      ]
+    },
+    {
+      "id": "route-onboarding",
+      "kind": "route",
+      "requirement": "首次引导三页与引导订阅页",
+      "entry": "首次启动",
+      "expectedTarget": "三页引导",
+      "observedTarget": "两页功能引导 + 第 3 页订阅，关闭进入首页",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/ui-tests.log",
+        "Verification/screenshots/onboarding.png"
+      ]
+    },
+    {
+      "id": "paywall-single-screen",
+      "kind": "visual",
+      "requirement": "订阅页在一屏内展示主视觉、权益、方案、CTA、恢复购买、条款",
+      "page": "Paywall",
+      "state": "membership",
+      "status": "passed",
+      "aspects": {
+        "layout": "passed",
+        "typography": "unverified",
+        "icons": "unverified",
+        "contentVisibility": "passed"
+      },
+      "evidence": [
+        "Verification/screenshots/paywall.png",
+        "Verification/logs/ocr-paywall.log",
+        "Verification/logs/ui-tests.log"
+      ]
+    },
+    {
+      "id": "visual-home",
+      "kind": "visual",
+      "requirement": "首页视觉与入口布局",
+      "page": "Home",
+      "state": "populated",
+      "status": "unverified",
+      "aspects": {
+        "layout": "unverified",
+        "typography": "unverified",
+        "icons": "unverified",
+        "contentVisibility": "passed"
+      },
+      "evidence": [
+        "Verification/screenshots/home.png",
+        "Verification/logs/ocr-home.log"
+      ],
+      "reason": "执行模型无图像输入能力；以 OCR 与 UI 自动化核对内容与位置，无法人工目视色彩/图标细节"
+    },
+    {
+      "id": "visual-translate",
+      "kind": "visual",
+      "requirement": "文本翻译页布局与结果卡",
+      "page": "Translate",
+      "state": "translated",
+      "status": "unverified",
+      "aspects": {
+        "layout": "unverified",
+        "typography": "unverified",
+        "icons": "unverified",
+        "contentVisibility": "passed"
+      },
+      "evidence": [
+        "Verification/screenshots/translate.png",
+        "Verification/logs/ocr-translate.log"
+      ],
+      "reason": "执行模型无图像输入能力；OCR 已确认语言栏、输入、翻译按钮、结果与工具条可见"
+    },
+    {
+      "id": "api-volcano",
+      "kind": "api",
+      "requirement": "默认在线文本翻译接入",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/api-volcano.log"
+      ]
+    },
+    {
+      "id": "api-ai",
+      "kind": "api",
+      "requirement": "AI 配置接口解密与 SSE 对话",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/api-ai-config.log",
+        "Verification/logs/api-ai-chat.log"
+      ]
+    },
+    {
+      "id": "api-baidu-image",
+      "kind": "api",
+      "requirement": "图片翻译 paste=1 与整图贴合返回",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/api-baidu-image.log"
+      ]
+    },
+    {
+      "id": "api-baidu-ar",
+      "kind": "api",
+      "requirement": "AR paste=2 逐块四点与块贴图返回",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/api-baidu-ar.log"
+      ]
+    },
+    {
+      "id": "offline-mlkit-runtime",
+      "kind": "runtime",
+      "requirement": "Google ML Kit 语言包下载三态、删除与断网翻译",
+      "status": "unverified",
+      "evidence": [
+        "Verification/logs/build-device.log"
+      ],
+      "reason": "ML Kit 8.0.0 的端侧二进制不支持 arm64 模拟器；本机无真机/无 watchOS 运行环境，无法完成真实语言包下载与断网翻译验证"
+    },
+    {
+      "id": "subscription-purchase",
+      "kind": "runtime",
+      "requirement": "StoreKit 2 购买/恢复与权益续接",
+      "status": "unverified",
+      "evidence": [
+        "Verification/screenshots/paywall.png"
+      ],
+      "reason": "模拟器无沙盒购买凭据，未执行真实购买/恢复；订阅页展示与关闭流程已验证"
+    },
+    {
+      "id": "app-extensions",
+      "kind": "config",
+      "requirement": "App Extension 白名单与实际产物检查",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/extension-check.log",
+        "Verification/app-extension-validation.json"
+      ]
+    },
+    {
+      "id": "device-family",
+      "kind": "config",
+      "requirement": "主应用仅声明 iPhone（UIDeviceFamily=[1]）",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/device-family.log",
+        "Verification/app-extension-validation.json"
+      ]
+    },
+    {
+      "id": "ar-runtime",
+      "kind": "runtime",
+      "requirement": "AR 实时识别、空间贴合、位移/双击重识别",
+      "status": "unverified",
+      "evidence": [
+        "Verification/logs/api-baidu-ar.log",
+        "Sources/Presentation/RTARCameraView.swift"
+      ],
+      "reason": "模拟器不支持 ARWorldTracking；本机无可用真机，无法完成世界跟踪、平面贴合与 20cm 重识别验收"
+    },
+    {
+      "id": "camera-capture",
+      "kind": "runtime",
+      "requirement": "相机拍摄、闪光/画质/切换与四边形裁剪",
+      "status": "unverified",
+      "evidence": [
+        "Verification/screenshots/camera.png"
+      ],
+      "reason": "模拟器无摄像头设备，仅验证权限/不可用状态与裁剪代码编译；未完成真实拍摄与相册导入验证"
+    },
+    {
+      "id": "chat-image",
+      "kind": "runtime",
+      "requirement": "AI 图文问答（阿里云 OSS 上传与图片消息）",
+      "status": "unverified",
+      "evidence": [
+        "Sources/Presentation/RTChatScreen.swift"
+      ],
+      "reason": "当前实现仅支持纯文字问答；OSS 上传与图片消息尚未接入，属于未完成需求"
+    },
+    {
+      "id": "deep-links",
+      "kind": "runtime",
+      "requirement": "自定义 scheme 深链路由",
+      "status": "unverified",
+      "evidence": [
+        "Sources/ApplicationRoot/RTAssembly.swift"
+      ],
+      "reason": "simctl 外部打开 scheme 触发系统“在翻译软件中打开”确认框，未能完成自动化接受；路由分发代码已实现但未完成外部唤起验收"
+    },
+    {
+      "id": "siri-intents",
+      "kind": "runtime",
+      "requirement": "Siri/App Intents 四个入口",
+      "status": "unverified",
+      "evidence": [
+        "Sources/ApplicationRoot/RTAppIntents.swift"
+      ],
+      "reason": "App Intents 元数据已随产物生成，但 Siri 真实语音触发需个人设备与系统快捷指令环境，未执行"
+    },
+    {
+      "id": "app-icon-switch",
+      "kind": "runtime",
+      "requirement": "更换 App 图标",
+      "status": "unverified",
+      "evidence": [
+        "Verification/screenshots/settings.png",
+        "Sources/Resources/Assets.xcassets"
+      ],
+      "reason": "三套图标资源已编译，切换由系统弹窗确认；未在自动化中完成系统图标切换确认"
+    },
+    {
+      "id": "news-removed",
+      "kind": "scope",
+      "requirement": "新闻阅读（§13）",
+      "status": "passed",
+      "evidence": [
+        "功能调整清单.md"
+      ],
+      "reason": "外部新闻服务身份、凭据与接口原文均缺失，已按授权移除并清理入口"
+    },
+    {
+      "id": "facetime-removed",
+      "kind": "scope",
+      "requirement": "FaceTime/SharePlay 通话翻译（§17）",
+      "status": "passed",
+      "evidence": [
+        "功能调整清单.md"
+      ],
+      "reason": "缺少 group-session entitlement 与实时传输协议原文，已按授权移除入口"
+    },
+    {
+      "id": "watch-not-delivered",
+      "kind": "scope",
+      "requirement": "Apple Watch 翻译（§16）",
+      "status": "unverified",
+      "evidence": [
+        "功能调整清单.md",
+        "Verification/logs/device-family.log"
+      ],
+      "reason": "无 watchOS 接入原文、无 watchOS 模拟器运行时；未创建空壳 target，属于未交付项"
+    },
+    {
+      "id": "extensions-removed",
+      "kind": "scope",
+      "requirement": "键盘/小组件/贴纸/分享扩展",
+      "status": "passed",
+      "evidence": [
+        "功能调整清单.md",
+        "Verification/app-extension-validation.json"
+      ],
+      "reason": "扩展白名单未覆盖，实际产物无扩展"
+    }
+  ]
+}
