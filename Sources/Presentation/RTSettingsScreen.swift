@@ -206,6 +206,7 @@ struct RTSettingsScreen: View {
                     .contentShape(Rectangle())
             }
             .disabled(!UIApplication.shared.supportsAlternateIcons)
+            .accessibilityIdentifier("settings.appicon")
         }
     }
 
@@ -716,6 +717,8 @@ struct RTModelSelectionScreen: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("model.\(rtModel.rawValue)")
+                    .accessibilityValue(rtEnvironment.rtPreferences.rtPreferences.rtTranslationModel == rtModel ? "已选择" : "未选择")
                 }
             } footer: {
                 Text("默认在线翻译使用火山引擎文本翻译；DeepSeek 与豆包为 AI 翻译模型，需要有效订阅。")
@@ -787,6 +790,8 @@ struct RTAppIconSheet: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("icon.\(rtOption.id)")
+                    .accessibilityValue(rtCurrent(rtOption) ? "已选择" : "未选择")
                 }
             }
             .padding(.horizontal, 16)

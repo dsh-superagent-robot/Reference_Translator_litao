@@ -2,6 +2,9 @@
 // Layer: Application
 import Foundation
 import StoreKit
+import OSLog
+
+private let rtStoreLogger = Logger(subsystem: "com.random.applications.unique", category: "store")
 
 struct RTSubscriptionPlan: Identifiable, Sendable {
     let id: String
@@ -73,7 +76,9 @@ final class RTStoreManager: ObservableObject {
         defer { rtIsLoading = false }
         do {
             rtProducts = try await Product.products(for: [Self.rtWeeklyID, Self.rtYearlyID])
+            rtStoreLogger.info("loaded products: \(self.rtProducts.map(\.id).joined(separator: ","), privacy: .public)")
         } catch {
+            rtStoreLogger.error("load products failed: \(String(describing: error), privacy: .public)")
             rtErrorMessage = "订阅信息加载失败，请稍后重试"
         }
         await rtRefreshEntitlement()
@@ -108,9 +113,11 @@ final class RTStoreManager: ObservableObject {
                 rtProduct = rtFirst
             }
             let rtResult = try await rtProduct.purchase()
+            rtStoreLogger.info("purchase result: \(String(describing: rtResult), privacy: .public)")
             switch rtResult {
             case .success(let rtVerification):
                 if case .verified(let rtTransaction) = rtVerification {
+                    rtIsPremium = true
                     await rtTransaction.finish()
                     await rtRefreshEntitlement()
                     rtPurchaseSucceeded = rtIsPremium
@@ -118,13 +125,14 @@ final class RTStoreManager: ObservableObject {
                     rtErrorMessage = "购买校验失败，请稍后重试"
                 }
             case .userCancelled:
-                break
+                rtStoreLogger.info("purchase cancelled")
             case .pending:
                 rtErrorMessage = "购买正在等待确认"
             @unknown default:
                 break
             }
         } catch {
+            rtStoreLogger.error("purchase failed: \(String(describing: error), privacy: .public)")
             rtErrorMessage = "购买失败：\(error.localizedDescription)"
         }
     }
@@ -150,5 +158,6 @@ final class RTStoreManager: ObservableObject {
         guard case .verified(let rtTransaction) = transactionResult else { return }
         await rtTransaction.finish()
         await rtRefreshEntitlement()
+        if rtIsPremium { rtPurchaseSucceeded = true }
     }
 }

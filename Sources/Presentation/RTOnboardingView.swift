@@ -360,6 +360,14 @@ struct RTPaywallContent: View {
             }
         }
         .preferredColorScheme(.dark)
+        .task {
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-RTVerifyPurchase") {
+                try? await Task.sleep(nanoseconds: 1_200_000_000)
+                rtStartPurchase()
+            }
+            #endif
+        }
         .onChange(of: rtEnvironment.rtStore.rtPurchaseSucceeded) { rtSucceeded in
             if rtSucceeded {
                 rtIsPurchasing = false

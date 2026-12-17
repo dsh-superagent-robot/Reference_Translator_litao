@@ -1,0 +1,134 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -workspace Reference_Translator_litao.xcworkspace -scheme Reference_Translator_litao -configuration Debug -sdk iphonesimulator -destination id=C77C9031-1D55-4C92-83DF-0300CFC22F42 -derivedDataPath ./DerivedData -parallel-testing-enabled NO test-without-building "-only-testing:Reference_Translator_litaoTests"
+
+Build settings from command line:
+    SDKROOT = iphonesimulator27.1
+
+2026-12-18 01:08:21.820 xcodebuild[1845:21385927] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:08:23.172345+0800 Reference_Translator_litao[1874:21386237] [PPT] Error creating the CFMessagePort needed to communicate with PPT.
+2026-12-18 01:08:23.188966+0800 Reference_Translator_litao[1874:21386374] [xpc] unable to create XPCSession for service "com.apple.uiintelligencesupport.agent": The operation couldn’t be completed. (XPC.XPCRichError error 1.); underlying error: Underlying connection was invalidated. Reason: failed at lookup with error 3 - No such process
+2026-12-18 01:08:23.316641+0800 Reference_Translator_litao[1874:21386395] [Error] -[MAXpcManager clearConnection:]: Connection invalid, checking connection
+Test Suite 'All tests' started at 2026-12-18 01:08:23.543.
+Test Suite 'Reference_Translator_litaoTests.xctest' started at 2026-12-18 01:08:23.543.
+Test Suite 'RTIntentTests' started at 2026-12-18 01:08:23.544.
+Test Case '-[Reference_Translator_litaoTests.RTIntentTests testAppShortcutsExposeFourTranslationIntents]' started.
+Test Case '-[Reference_Translator_litaoTests.RTIntentTests testAppShortcutsExposeFourTranslationIntents]' passed (0.005 seconds).
+Test Case '-[Reference_Translator_litaoTests.RTIntentTests testCameraIntentPostsCameraDeepLink]' started.
+2026-12-18 01:08:23.549676+0800 Reference_Translator_litao[1874:21386237] [store] loaded products: com.random.applications.unique.week.ridel,com.random.applications.unique.year.ridel
+Test Case '-[Reference_Translator_litaoTests.RTIntentTests testCameraIntentPostsCameraDeepLink]' passed (0.050 seconds).
+Test Case '-[Reference_Translator_litaoTests.RTIntentTests testTextIntentPostsTranslationDeepLink]' started.
+Test Case '-[Reference_Translator_litaoTests.RTIntentTests testTextIntentPostsTranslationDeepLink]' passed (0.114 seconds).
+Test Suite 'RTIntentTests' passed at 2026-12-18 01:08:23.714.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.169 (0.170) seconds
+Test Suite 'RTStoreKitTests' started at 2026-12-18 01:08:23.714.
+Test Case '-[Reference_Translator_litaoTests.RTStoreKitTests testEntitlementRestoredFromStoreKitAfterRelaunch]' started.
+2026-12-18 01:08:23.738611+0800 Reference_Translator_litao[1874:21386395] [asset] Failed to get sandbox extensions
+2026-12-18 01:08:23.754627+0800 Reference_Translator_litao[1874:21386395] [Error] -[MAXpcManager clearConnection:]: Connection invalid, checking connection
+2026-12-18 01:08:23.754795+0800 Reference_Translator_litao[1874:21386395] [catalog] Query for com.apple.MobileAsset.VoiceServicesVocalizerVoice failed: 1
+2026-12-18 01:08:23.755192+0800 Reference_Translator_litao[1874:21386395] [Error] -[MAXpcManager clearConnection:]: Connection invalid, checking connection
+2026-12-18 01:08:23.755422+0800 Reference_Translator_litao[1874:21386395] [asset] #FactoryInstall Unable to query results, error: 1
+2026-12-18 01:08:23.757997+0800 Reference_Translator_litao[1874:21386395] [Error] -[MAXpcManager clearConnection:]: Connection invalid, checking connection
+2026-12-18 01:08:23.759031+0800 Reference_Translator_litao[1874:21386395] [Error] -[MAXpcManager clearConnection:]: Connection invalid, checking connection
+2026-12-18 01:08:23.759291+0800 Reference_Translator_litao[1874:21386395] [catalog] Query for com.apple.MobileAsset.VoiceServices.GryphonVoice failed: 1
+2026-12-18 01:08:23.759959+0800 Reference_Translator_litao[1874:21386395] [Error] -[MAXpcManager clearConnection:]: Connection invalid, checking connection
+2026-12-18 01:08:23.760205+0800 Reference_Translator_litao[1874:21386395] [catalog] Query for com.apple.MobileAsset.VoiceServices.CustomVoice failed: 1
+2026-12-18 01:08:23.761465+0800 Reference_Translator_litao[1874:21386395] [Error] -[MAXpcManager clearConnection:]: Connection invalid, checking connection
+2026-12-18 01:08:23.761911+0800 Reference_Translator_litao[1874:21386395] [catalog] Query for com.apple.MobileAsset.VoiceServices.GryphonVoice failed: 1
+2026-12-18 01:08:23.765872+0800 Reference_Translator_litao[1874:21386237] [store] loaded products: com.random.applications.unique.week.ridel,com.random.applications.unique.year.ridel
+Test Case '-[Reference_Translator_litaoTests.RTStoreKitTests testEntitlementRestoredFromStoreKitAfterRelaunch]' passed (0.063 seconds).
+Test Case '-[Reference_Translator_litaoTests.RTStoreKitTests testStoreKitClosePaywallDoesNotContinue]' started.
+2026-12-18 01:08:23.792911+0800 Reference_Translator_litao[1874:21386237] [store] loaded products: com.random.applications.unique.week.ridel,com.random.applications.unique.year.ridel
+Test Case '-[Reference_Translator_litaoTests.RTStoreKitTests testStoreKitClosePaywallDoesNotContinue]' passed (0.644 seconds).
+Test Case '-[Reference_Translator_litaoTests.RTStoreKitTests testStoreKitPurchaseAndContinuationRunsOnce]' started.
+2026-12-18 01:08:24.455646+0800 Reference_Translator_litao[1874:21386237] [store] loaded products: com.random.applications.unique.week.ridel,com.random.applications.unique.year.ridel
+Test Case '-[Reference_Translator_litaoTests.RTStoreKitTests testStoreKitPurchaseAndContinuationRunsOnce]' passed (1.756 seconds).
+Test Case '-[Reference_Translator_litaoTests.RTStoreKitTests testStoreKitTransactionFailureDoesNotUnlock]' started.
+2026-12-18 01:08:26.403442+0800 Reference_Translator_litao[1874:21386395] [Default] Received error that does not have a corresponding StoreKit Error: Error Domain=AMSErrorDomain Code=305 "Server Error The server encountered an error" UserInfo={AMSURL=http://localhost:56692/WebObjects/MZBuy.woa/wa/inAppBuy, AMSDescription=Server Error, NSDebugDescription=Server Error The server encountered an error, AMSServerErrorCode=9999, AMSStatusCode=200, AMSServerPayload={
+    "app-list" =     (
+                {
+            "app-item-id" = 0;
+            bid = "com.random.applications.unique";
+            environment = Xcode;
+            "offer-name" = "com.random.applications.unique.week.ridel";
+            "original-purchase-date" = "2026-12-17 17:08:26 +0000";
+            "purchase-date" = "2026-12-17 17:08:26 +0000";
+            quantity = 1;
+            "transaction-id" = 0;
+            "transaction-receipt" = "eyJ0eXAiOiJKV1QiLCJ4NWMiOlsiTUlJQnlqQ0NBWEdnQXdJQkFnSUJBVEFLQmdncWhrak9QUVFEQWpCSU1TSXdJQVlEVlFRREV4bFRkRzl5WlV0cGRDQlVaWE4wYVc1bklHbHVJRmhqYjJSbE1TSXdJQVlEVlFRS0V4bFRkRzl5WlV0cGRDQlVaWE4wYVc1bklHbHVJRmhqYjJSbE1CNFhEVEkyTVRJeE56RTJOVGt3T0ZvWERUSTNNVEl4TnpFMk5Ua3dPRm93U0RFaU1DQUdBMVVFQXhNWlUzUnZjbVZMYVhRZ1ZHVnpkR2x1WnlCcGJpQllZMjlrWlRFaU1DQUdBMVVFQ2hNWlUzUnZjbVZMYVhRZ1ZHVnpkR2x1WnlCcGJpQllZMjlrWlRCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQk9tTm5DN0JlWm1BcmFka0JjcmlJWEhiMUFDUUQ4WXdyME83M0txUUk0VGtGdUxZaHZ6bjY3bVExbzBJZ2hUa2M4NEFWZ1wvMGZqUlNFdUFCZm4walVJS2pUREJLTUJJR0ExVWRFd0VCXC93UUlNQVlCQWY4Q0FRQXdKQVlEVlIwUkJCMHdHNEVaVTNSdmNtVkxhWFFnVkdWemRHbHVaeUJwYmlCWVkyOWtaVEFPQmdOVkhROEJBZjhFQkFNQ0I0QXdDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWdlVjYxYWVFSU8zd0duek9vdEQ5VFRHNkN6eGxGUEM4bm5tRCszYUhERjlNQ0lCakU0MnpWRXR3RWRiZWZzNXNudWZ0Sk1PaWt0WVlINGRqdE9YY0o4XC9RaCJdLCJraWQiOiJBcHBsZV9YY29kZV9LZXkiLCJhbGciOiJFUzI1NiJ9.eyJwdXJjaGFzZURhdGUiOjE3OTc1MjczMDYyNTgsIm9yaWdpbmFsVHJhbnNhY3Rpb25JZCI6IjAiLCJ0cmFuc2FjdGlvbklkIjoiMCIsImluQXBwT3duZXJzaGlwVHlwZSI6IlBVUkNIQVNFRCIsIm9yaWdpbmFsUHVyY2hhc2VEYXRlIjoxNzk3NTI3MzA2MjU4LCJxdWFudGl0eSI6MSwic3RvcmVmcm9udCI6IkNITiIsImVudmlyb25tZW50IjoiWGNvZGUiLCJ3ZWJPcmRlckxpbmVJdGVtSWQiOiIwIiwiaXNVcGdyYWRlZCI6ZmFsc2UsInByaWNlIjo3OTkwLCJidW5kbGVJZCI6ImNvbS5yYW5kb20uYXBwbGljYXRpb25zLnVuaXF1ZSIsInR5cGUiOiJBdXRvLVJlbmV3YWJsZSBTdWJzY3JpcHRpb24iLCJwcm9kdWN0SWQiOiJjb20ucmFuZG9tLmFwcGxpY2F0aW9ucy51bmlxdWUud2Vlay5yaWRlbCIsImN1cnJlbmN5IjoiQ05ZIiwic2lnbmVkRGF0ZSI6MTc5NzUyNzMwNjI1OSwidHJhbnNhY3Rpb25SZWFzb24iOiJQVVJDSEFTRSIsInN0b3JlZnJvbnRJZCI6IjE0MzQ2NSIsImRldmljZVZlcmlmaWNhdGlvbk5vbmNlIjoiNmEwOTQ4YTgtNDdhMC00YmU1LWJhYTMtN2RiOTI2OGI4ZjY3Iiwic3Vic2NyaXB0aW9uR3JvdXBJZGVudGlmaWVyIjoiQTFGMkMzRDQiLCJkZXZpY2VWZXJpZmljYXRpb24iOiJrM0oxUFhqWUdJS2haR0hYc2txckQxT1FGTDM1a0M4cW1QZjhtc0VsdU1DOUlXRHFzQ0xLUjRJTnJHYVI5VzlaIiwiZXhwaXJlc0RhdGUiOjE3OTgxMzIxMDYyNTh9.26hi1fsOQuofe1celkvRz8jOCeh-936oh1UQn1TxWq1Ah6hgq22Yi3tzAo77Ces8ODTPe9okBIZrYtK30Wzljg";
+        }
+    );
+    "cancel-purchase-batch" = 1;
+    "download-queue-item-count" = 1;
+    dsid = 17322632127;
+    failureType = 9999;
+    jingleAction = inAppBuy;
+    jingleDocType = inAppSuccess;
+    pings =     (
+    );
+}, AMSFailureReason=The server encountered an error}
+2026-12-18 01:08:26.404182+0800 Reference_Translator_litao[1874:21386395] [Default] Received error that does not have a corresponding StoreKit Error: Error Domain=ASDErrorDomain Code=9999 "Received failure in response from Xcode" UserInfo={NSDebugDescription=Received failure in response from Xcode, NSUnderlyingError=0x6000017124f0 {Error Domain=AMSErrorDomain Code=305 "Server Error The server encountered an error" UserInfo={AMSURL=http://localhost:56692/WebObjects/MZBuy.woa/wa/inAppBuy, AMSDescription=Server Error, NSDebugDescription=Server Error The server encountered an error, AMSServerErrorCode=9999, AMSStatusCode=200, AMSServerPayload={
+    "app-list" =     (
+                {
+            "app-item-id" = 0;
+            bid = "com.random.applications.unique";
+            environment = Xcode;
+            "offer-name" = "com.random.applications.unique.week.ridel";
+            "original-purchase-date" = "2026-12-17 17:08:26 +0000";
+            "purchase-date" = "2026-12-17 17:08:26 +0000";
+            quantity = 1;
+            "transaction-id" = 0;
+            "transaction-receipt" = "eyJ0eXAiOiJKV1QiLCJ4NWMiOlsiTUlJQnlqQ0NBWEdnQXdJQkFnSUJBVEFLQmdncWhrak9QUVFEQWpCSU1TSXdJQVlEVlFRREV4bFRkRzl5WlV0cGRDQlVaWE4wYVc1bklHbHVJRmhqYjJSbE1TSXdJQVlEVlFRS0V4bFRkRzl5WlV0cGRDQlVaWE4wYVc1bklHbHVJRmhqYjJSbE1CNFhEVEkyTVRJeE56RTJOVGt3T0ZvWERUSTNNVEl4TnpFMk5Ua3dPRm93U0RFaU1DQUdBMVVFQXhNWlUzUnZjbVZMYVhRZ1ZHVnpkR2x1WnlCcGJpQllZMjlrWlRFaU1DQUdBMVVFQ2hNWlUzUnZjbVZMYVhRZ1ZHVnpkR2x1WnlCcGJpQllZMjlrWlRCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQk9tTm5DN0JlWm1BcmFka0JjcmlJWEhiMUFDUUQ4WXdyME83M0txUUk0VGtGdUxZaHZ6bjY3bVExbzBJZ2hUa2M4NEFWZ1wvMGZqUlNFdUFCZm4walVJS2pUREJLTUJJR0ExVWRFd0VCXC93UUlNQVlCQWY4Q0FRQXdKQVlEVlIwUkJCMHdHNEVaVTNSdmNtVkxhWFFnVkdWemRHbHVaeUJwYmlCWVkyOWtaVEFPQmdOVkhROEJBZjhFQkFNQ0I0QXdDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWdlVjYxYWVFSU8zd0duek9vdEQ5VFRHNkN6eGxGUEM4bm5tRCszYUhERjlNQ0lCakU0MnpWRXR3RWRiZWZzNXNudWZ0Sk1PaWt0WVlINGRqdE9YY0o4XC9RaCJdLCJraWQiOiJBcHBsZV9YY29kZV9LZXkiLCJhbGciOiJFUzI1NiJ9.eyJwdXJjaGFzZURhdGUiOjE3OTc1MjczMDYyNTgsIm9yaWdpbmFsVHJhbnNhY3Rpb25JZCI6IjAiLCJ0cmFuc2FjdGlvbklkIjoiMCIsImluQXBwT3duZXJzaGlwVHlwZSI6IlBVUkNIQVNFRCIsIm9yaWdpbmFsUHVyY2hhc2VEYXRlIjoxNzk3NTI3MzA2MjU4LCJxdWFudGl0eSI6MSwic3RvcmVmcm9udCI6IkNITiIsImVudmlyb25tZW50IjoiWGNvZGUiLCJ3ZWJPcmRlckxpbmVJdGVtSWQiOiIwIiwiaXNVcGdyYWRlZCI6ZmFsc2UsInByaWNlIjo3OTkwLCJidW5kbGVJZCI6ImNvbS5yYW5kb20uYXBwbGljYXRpb25zLnVuaXF1ZSIsInR5cGUiOiJBdXRvLVJlbmV3YWJsZSBTdWJzY3JpcHRpb24iLCJwcm9kdWN0SWQiOiJjb20ucmFuZG9tLmFwcGxpY2F0aW9ucy51bmlxdWUud2Vlay5yaWRlbCIsImN1cnJlbmN5IjoiQ05ZIiwic2lnbmVkRGF0ZSI6MTc5NzUyNzMwNjI1OSwidHJhbnNhY3Rpb25SZWFzb24iOiJQVVJDSEFTRSIsInN0b3JlZnJvbnRJZCI6IjE0MzQ2NSIsImRldmljZVZlcmlmaWNhdGlvbk5vbmNlIjoiNmEwOTQ4YTgtNDdhMC00YmU1LWJhYTMtN2RiOTI2OGI4ZjY3Iiwic3Vic2NyaXB0aW9uR3JvdXBJZGVudGlmaWVyIjoiQTFGMkMzRDQiLCJkZXZpY2VWZXJpZmljYXRpb24iOiJrM0oxUFhqWUdJS2haR0hYc2txckQxT1FGTDM1a0M4cW1QZjhtc0VsdU1DOUlXRHFzQ0xLUjRJTnJHYVI5VzlaIiwiZXhwaXJlc0RhdGUiOjE3OTgxMzIxMDYyNTh9.26hi1fsOQuofe1celkvRz8jOCeh-936oh1UQn1TxWq1Ah6hgq22Yi3tzAo77Ces8ODTPe9okBIZrYtK30Wzljg";
+        }
+    );
+    "cancel-purchase-batch" = 1;
+    "download-queue-item-count" = 1;
+    dsid = 17322632127;
+    failureType = 9999;
+    jingleAction = inAppBuy;
+    jingleDocType = inAppSuccess;
+    pings =     (
+    );
+}, AMSFailureReason=The server encountered an error}}}
+2026-12-18 01:08:26.404412+0800 Reference_Translator_litao[1874:21386395] [Default] Purchase did not return a transaction: Error Domain=ASDErrorDomain Code=9999 "Received failure in response from Xcode" UserInfo={NSDebugDescription=Received failure in response from Xcode, NSUnderlyingError=0x6000017124f0 {Error Domain=AMSErrorDomain Code=305 "Server Error The server encountered an error" UserInfo={AMSURL=http://localhost:56692/WebObjects/MZBuy.woa/wa/inAppBuy, AMSDescription=Server Error, NSDebugDescription=Server Error The server encountered an error, AMSServerErrorCode=9999, AMSStatusCode=200, AMSServerPayload={
+    "app-list" =     (
+                {
+            "app-item-id" = 0;
+            bid = "com.random.applications.unique";
+            environment = Xcode;
+            "offer-name" = "com.random.applications.unique.week.ridel";
+            "original-purchase-date" = "2026-12-17 17:08:26 +0000";
+            "purchase-date" = "2026-12-17 17:08:26 +0000";
+            quantity = 1;
+            "transaction-id" = 0;
+            "transaction-receipt" = "eyJ0eXAiOiJKV1QiLCJ4NWMiOlsiTUlJQnlqQ0NBWEdnQXdJQkFnSUJBVEFLQmdncWhrak9QUVFEQWpCSU1TSXdJQVlEVlFRREV4bFRkRzl5WlV0cGRDQlVaWE4wYVc1bklHbHVJRmhqYjJSbE1TSXdJQVlEVlFRS0V4bFRkRzl5WlV0cGRDQlVaWE4wYVc1bklHbHVJRmhqYjJSbE1CNFhEVEkyTVRJeE56RTJOVGt3T0ZvWERUSTNNVEl4TnpFMk5Ua3dPRm93U0RFaU1DQUdBMVVFQXhNWlUzUnZjbVZMYVhRZ1ZHVnpkR2x1WnlCcGJpQllZMjlrWlRFaU1DQUdBMVVFQ2hNWlUzUnZjbVZMYVhRZ1ZHVnpkR2x1WnlCcGJpQllZMjlrWlRCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQk9tTm5DN0JlWm1BcmFka0JjcmlJWEhiMUFDUUQ4WXdyME83M0txUUk0VGtGdUxZaHZ6bjY3bVExbzBJZ2hUa2M4NEFWZ1wvMGZqUlNFdUFCZm4walVJS2pUREJLTUJJR0ExVWRFd0VCXC93UUlNQVlCQWY4Q0FRQXdKQVlEVlIwUkJCMHdHNEVaVTNSdmNtVkxhWFFnVkdWemRHbHVaeUJwYmlCWVkyOWtaVEFPQmdOVkhROEJBZjhFQkFNQ0I0QXdDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWdlVjYxYWVFSU8zd0duek9vdEQ5VFRHNkN6eGxGUEM4bm5tRCszYUhERjlNQ0lCakU0MnpWRXR3RWRiZWZzNXNudWZ0Sk1PaWt0WVlINGRqdE9YY0o4XC9RaCJdLCJraWQiOiJBcHBsZV9YY29kZV9LZXkiLCJhbGciOiJFUzI1NiJ9.eyJwdXJjaGFzZURhdGUiOjE3OTc1MjczMDYyNTgsIm9yaWdpbmFsVHJhbnNhY3Rpb25JZCI6IjAiLCJ0cmFuc2FjdGlvbklkIjoiMCIsImluQXBwT3duZXJzaGlwVHlwZSI6IlBVUkNIQVNFRCIsIm9yaWdpbmFsUHVyY2hhc2VEYXRlIjoxNzk3NTI3MzA2MjU4LCJxdWFudGl0eSI6MSwic3RvcmVmcm9udCI6IkNITiIsImVudmlyb25tZW50IjoiWGNvZGUiLCJ3ZWJPcmRlckxpbmVJdGVtSWQiOiIwIiwiaXNVcGdyYWRlZCI6ZmFsc2UsInByaWNlIjo3OTkwLCJidW5kbGVJZCI6ImNvbS5yYW5kb20uYXBwbGljYXRpb25zLnVuaXF1ZSIsInR5cGUiOiJBdXRvLVJlbmV3YWJsZSBTdWJzY3JpcHRpb24iLCJwcm9kdWN0SWQiOiJjb20ucmFuZG9tLmFwcGxpY2F0aW9ucy51bmlxdWUud2Vlay5yaWRlbCIsImN1cnJlbmN5IjoiQ05ZIiwic2lnbmVkRGF0ZSI6MTc5NzUyNzMwNjI1OSwidHJhbnNhY3Rpb25SZWFzb24iOiJQVVJDSEFTRSIsInN0b3JlZnJvbnRJZCI6IjE0MzQ2NSIsImRldmljZVZlcmlmaWNhdGlvbk5vbmNlIjoiNmEwOTQ4YTgtNDdhMC00YmU1LWJhYTMtN2RiOTI2OGI4ZjY3Iiwic3Vic2NyaXB0aW9uR3JvdXBJZGVudGlmaWVyIjoiQTFGMkMzRDQiLCJkZXZpY2VWZXJpZmljYXRpb24iOiJrM0oxUFhqWUdJS2haR0hYc2txckQxT1FGTDM1a0M4cW1QZjhtc0VsdU1DOUlXRHFzQ0xLUjRJTnJHYVI5VzlaIiwiZXhwaXJlc0RhdGUiOjE3OTgxMzIxMDYyNTh9.26hi1fsOQuofe1celkvRz8jOCeh-936oh1UQn1TxWq1Ah6hgq22Yi3tzAo77Ces8ODTPe9okBIZrYtK30Wzljg";
+        }
+    );
+    "cancel-purchase-batch" = 1;
+    "download-queue-item-count" = 1;
+    dsid = 17322632127;
+    failureType = 9999;
+    jingleAction = inAppBuy;
+    jingleDocType = inAppSuccess;
+    pings =     (
+    );
+}, AMSFailureReason=The server encountered an error}}}
+2026-12-18 01:08:26.423065+0800 Reference_Translator_litao[1874:21386237] [store] loaded products: com.random.applications.unique.week.ridel,com.random.applications.unique.year.ridel
+Test Case '-[Reference_Translator_litaoTests.RTStoreKitTests testStoreKitTransactionFailureDoesNotUnlock]' passed (0.877 seconds).
+Test Suite 'RTStoreKitTests' passed at 2026-12-18 01:08:27.056.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 3.340 (3.342) seconds
+Test Suite 'Reference_Translator_litaoTests.xctest' passed at 2026-12-18 01:08:27.056.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 3.509 (3.513) seconds
+Test Suite 'All tests' passed at 2026-12-18 01:08:27.057.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 3.509 (3.514) seconds
+2026-12-18 01:08:27.093 xcodebuild[1845:21385927] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:08:27.093 xcodebuild[1845:21385927] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:08:27.357 xcodebuild[1845:21385927] [MT] IDETestOperationsObserverDebug: 5.589 elapsed -- Testing started completed.
+2026-12-18 01:08:27.357 xcodebuild[1845:21385927] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-18 01:08:27.357 xcodebuild[1845:21385927] [MT] IDETestOperationsObserverDebug: 5.589 sec, +5.589 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/bioc/rea-factory-workflow/projects/Reference_Translator_litao/DerivedData/Logs/Test/Test-Reference_Translator_litao-2026.12.18_01-08-21-+0800.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,4 +1,5 @@
 import XCTest
+import StoreKitTest
 
 final class RTUITests: XCTestCase {
     override func setUpWithError() throws {
@@ -124,5 +125,77 @@ final class RTUITests: XCTestCase {
         XCTAssertTrue(rtAssistant.waitForExistence(timeout: 60))
         print("RT_CHAT_ASSISTANT=\(rtAssistant.label)")
         XCTAssertFalse(rtAssistant.label.isEmpty)
+    }
+
+    func testDeepLinkRoutesAndUnsupportedLink() throws {
+        let rtApp = rtLaunch()
+        XCTAssertTrue(rtApp.buttons["home.text"].waitForExistence(timeout: 15))
+        if #available(iOS 16.4, *) {
+            rtApp.open(URL(string: "translatelitao://translate")!)
+            XCTAssertTrue(rtApp.navigationBars["文本翻译"].waitForExistence(timeout: 8))
+            rtApp.open(URL(string: "translatelitao://favorites")!)
+            XCTAssertTrue(rtApp.navigationBars["收藏"].waitForExistence(timeout: 8))
+            rtApp.open(URL(string: "translatelitao://not-supported")!)
+            XCTAssertTrue(rtApp.staticTexts["该链接暂不支持"].waitForExistence(timeout: 6))
+        } else {
+            throw XCTSkip("openURL requires iOS 16.4")
+        }
+    }
+
+    @MainActor
+    func testPremiumModelGateCloseDoesNotContinue() throws {
+        let rtSession = try SKTestSession(configurationFileNamed: "Products")
+        rtSession.resetToDefaultState()
+        rtSession.clearTransactions()
+        let rtApp = XCUIApplication()
+        rtApp.launchEnvironment["RT_UI_TEST"] = "1"
+        rtApp.launchEnvironment["RT_UI_TEST_RESET"] = "1"
+        rtApp.launchArguments += ["-RTVerifyRoute", "models"]
+        rtApp.launch()
+        XCTAssertTrue(rtApp.navigationBars["翻译模型"].waitForExistence(timeout: 15))
+        let rtModel = rtApp.buttons["model.rtDeepSeek"]
+        XCTAssertTrue(rtModel.waitForExistence(timeout: 8))
+        rtModel.tap()
+        XCTAssertTrue(rtApp.staticTexts["解锁全部翻译能力"].waitForExistence(timeout: 8))
+        rtApp.buttons["paywall.close"].tap()
+        XCTAssertTrue(rtApp.navigationBars["翻译模型"].waitForExistence(timeout: 8))
+        XCTAssertEqual(rtApp.buttons["model.rtVolcano"].value as? String, "已选择")
+        XCTAssertEqual(rtApp.buttons["model.rtDeepSeek"].value as? String, "未选择")
+    }
+
+    func testChatImageQuestionUploadsAndAnswers() {
+        let rtApp = XCUIApplication()
+        rtApp.launchEnvironment["RT_UI_TEST"] = "1"
+        rtApp.launchEnvironment["RT_UI_TEST_RESET"] = "1"
+        rtApp.launchArguments += ["-RTVerifyRoute", "chat", "-RTVerifyChatImage", "-RTVerifyChatImageSend"]
+        rtApp.launch()
+        let rtAssistant = rtApp.staticTexts["chat.assistant"].firstMatch
+        XCTAssertTrue(rtAssistant.waitForExistence(timeout: 90))
+        XCTAssertFalse(rtAssistant.label.isEmpty)
+        XCTAssertTrue(rtAssistant.label.contains("图") || rtAssistant.label.contains("翻译") || rtAssistant.label.contains("蓝色"))
+        print("RT_CHAT_IMAGE_ANSWER=\(rtAssistant.label)")
+    }
+
+    func testAppIconSwitchAndRestore() throws {
+        let rtApp = rtLaunch()
+        rtApp.buttons["home.settings"].tap()
+        XCTAssertTrue(rtApp.navigationBars["设置"].waitForExistence(timeout: 8))
+        rtApp.swipeUp()
+        let rtRow = rtApp.buttons["settings.appicon"]
+        XCTAssertTrue(rtRow.waitForExistence(timeout: 8))
+        rtRow.tap()
+        XCTAssertTrue(rtApp.buttons["icon.blue"].waitForExistence(timeout: 8))
+        rtApp.buttons["icon.blue"].tap()
+        if rtApp.alerts.firstMatch.waitForExistence(timeout: 6) {
+            rtApp.alerts.firstMatch.buttons.element(boundBy: 0).tap()
+        }
+        rtApp.swipeUp()
+        rtApp.buttons["settings.appicon"].tap()
+        XCTAssertTrue(rtApp.buttons["icon.blue"].waitForExistence(timeout: 8))
+        XCTAssertEqual(rtApp.buttons["icon.blue"].value as? String, "已选择")
+        rtApp.buttons["icon.default"].tap()
+        if rtApp.alerts.firstMatch.waitForExistence(timeout: 6) {
+            rtApp.alerts.firstMatch.buttons.element(boundBy: 0).tap()
+        }
     }
 }

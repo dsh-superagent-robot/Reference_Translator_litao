@@ -13,6 +13,13 @@ struct RTAIChatMessage: Codable, Equatable, Sendable {
 
     let rtRole: RTRole
     let rtContent: String
+    let rtImageURLs: [String]
+
+    init(rtRole: RTRole, rtContent: String, rtImageURLs: [String] = []) {
+        self.rtRole = rtRole
+        self.rtContent = rtContent
+        self.rtImageURLs = rtImageURLs
+    }
 }
 
 enum RTAIChatEvent: Sendable {
@@ -194,7 +201,16 @@ struct RTAIClient: Sendable {
             "model": rtConfig.rtModel,
             "stream": true,
             "max_tokens": rtMaxTokens,
-            "messages": rtMessages.map { ["role": $0.rtRole.rawValue, "content": $0.rtContent] }
+            "messages": rtMessages.map { rtMessage -> [String: Any] in
+                guard !rtMessage.rtImageURLs.isEmpty else {
+                    return ["role": rtMessage.rtRole.rawValue, "content": rtMessage.rtContent]
+                }
+                var rtParts: [[String: Any]] = rtMessage.rtImageURLs.map { rtURL in
+                    ["type": "image_url", "image_url": ["url": rtURL]]
+                }
+                rtParts.append(["type": "text", "text": rtMessage.rtContent])
+                return ["role": rtMessage.rtRole.rawValue, "content": rtParts]
+            }
         ]
         rtRequest.httpBody = try JSONSerialization.data(withJSONObject: rtPayload)
 

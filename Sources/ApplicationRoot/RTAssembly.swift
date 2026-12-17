@@ -245,7 +245,11 @@ final class RTAppEnvironment: ObservableObject {
         rtFullScreen = nil
         guard let rtAction else { return }
         Task { @MainActor in
-            await rtStore.rtRefreshEntitlement()
+            for _ in 0..<10 {
+                await rtStore.rtRefreshEntitlement()
+                if rtStore.rtIsPremium { break }
+                try? await Task.sleep(nanoseconds: 250_000_000)
+            }
             guard rtStore.rtIsPremium else { return }
             try? await Task.sleep(nanoseconds: 350_000_000)
             rtAction()

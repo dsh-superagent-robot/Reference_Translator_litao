@@ -7,6 +7,12 @@ target 'Reference_Translator_litao' do
   pod 'GoogleMLKit/Translate', '8.0.0'
   # 接口文档指定的响应 AES-CBC 解密依赖
   pod 'CryptoSwift', '1.8.4'
+  # 图文问答图片上传（阿里云 OSS 指定 SDK）
+  pod 'AliyunOSSiOS', '~> 2.10.19'
+
+  target 'Reference_Translator_litaoTests' do
+    inherit! :search_paths
+  end
 end
 
 post_install do |installer|

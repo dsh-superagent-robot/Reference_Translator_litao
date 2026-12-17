@@ -154,11 +154,6 @@ actor RTOfflineTranslationService {
     func rtTranslate(rtText: String, rtSource: String, rtTarget: String) async throws -> String {
         throw RTOfflineTranslationError.rtUnsupportedLanguage
     }
-    private func rtLanguage(_ rtCode: String) -> TranslateLanguage? {
-        guard TranslateLanguage.allLanguages().contains(where: { $0.rawValue == rtCode }) else { return nil }
-        return TranslateLanguage(rawValue: rtCode)
-    }
-
     func rtAllStatuses(rtCodes: [String]) -> [String: RTOfflineModelStatus] {
         Dictionary(uniqueKeysWithValues: rtCodes.map { ($0, RTOfflineModelStatus.rtUnsupported) })
     }

@@ -4,370 +4,618 @@ Command line invocation:
 Build settings from command line:
     SDKROOT = iphonesimulator27.1
 
-2026-12-18 00:44:42.762 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:44:43.427014+0800 Reference_Translator_litaoUITests-Runner[76148:21277132] [Default] Running tests...
-objc[76148]: Class AKAlertImageURLProvider is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKit.framework/AuthKit (0x11b0bd878) and /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKitUI.framework/AuthKitUI (0x70097ed820). One of the two will be used. Which one is undefined.
-objc[76148]: Class AKBiometricRatchetUtility is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKit.framework/AuthKit (0x11b0bf1f0) and /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKitUI.framework/AuthKitUI (0x70097ed898). One of the two will be used. Which one is undefined.
-Test Suite 'All tests' started at 2026-12-18 00:44:44.565.
-Test Suite 'Reference_Translator_litaoUITests.xctest' started at 2026-12-18 00:44:44.566.
-Test Suite 'RTUITests' started at 2026-12-18 00:44:44.566.
+2026-12-18 01:05:59.162 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:06:01.972359+0800 Reference_Translator_litaoUITests-Runner[99609:21377051] [Default] Running tests...
+objc[99609]: Class AKAlertImageURLProvider is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKit.framework/AuthKit (0x11c855878) and /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKitUI.framework/AuthKitUI (0x700e8a9820). One of the two will be used. Which one is undefined.
+objc[99609]: Class AKBiometricRatchetUtility is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKit.framework/AuthKit (0x11c8571f0) and /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AuthKitUI.framework/AuthKitUI (0x700e8a9898). One of the two will be used. Which one is undefined.
+Test Suite 'All tests' started at 2026-12-18 01:06:04.014.
+Test Suite 'Reference_Translator_litaoUITests.xctest' started at 2026-12-18 01:06:04.015.
+Test Suite 'RTUITests' started at 2026-12-18 01:06:04.015.
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testAppIconSwitchAndRestore]' started.
+    t =     0.00s Start Test at 2026-12-18 01:06:04.015
+    t =     0.04s Set Up
+    t =     0.04s Open com.random.applications.unique
+    t =     0.04s     Launch com.random.applications.unique
+2026-12-18 01:06:04.137 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 01:06:04.137 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 01:06:04.156 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+objc[99609]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x70124bc398) and /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x7014430310). One of the two will be used. Which one is undefined.
+    t =     0.53s         Setting up automation session
+    t =     1.41s         Wait for com.random.applications.unique to idle
+    t =     2.71s Tap "home.settings" Button
+    t =     2.71s     Wait for com.random.applications.unique to idle
+    t =     2.72s     Find the "home.settings" Button
+    t =     2.88s     Check for interrupting elements affecting "home.settings" Button
+    t =     3.06s     Synthesize event
+    t =     3.56s     Wait for com.random.applications.unique to idle
+    t =     3.64s Waiting 8.0s for "设置" NavigationBar to exist
+    t =     4.71s     Checking `Expect predicate `existsNoRetry == 1` for object "设置" NavigationBar`
+    t =     4.71s         Checking existence of `"设置" NavigationBar`
+    t =     4.79s Swipe up Target Application 'com.random.applications.unique'
+    t =     4.79s     Wait for com.random.applications.unique to idle
+    t =     4.79s     Find the Target Application 'com.random.applications.unique'
+    t =     4.80s     Check for interrupting elements affecting "翻译软件" Application
+    t =     4.82s     Synthesize event
+    t =     5.24s     Wait for com.random.applications.unique to idle
+    t =     7.34s Waiting 8.0s for "settings.appicon" Button to exist
+    t =     8.41s     Checking `Expect predicate `existsNoRetry == 1` for object "settings.appicon" Button`
+    t =     8.41s         Checking existence of `"settings.appicon" Button`
+    t =     8.47s Tap "settings.appicon" Button
+    t =     8.47s     Wait for com.random.applications.unique to idle
+    t =     8.59s     Find the "settings.appicon" Button
+    t =     8.64s     Check for interrupting elements affecting "settings.appicon" Button
+    t =     8.66s     Synthesize event
+    t =     8.95s     Wait for com.random.applications.unique to idle
+    t =     9.39s Waiting 8.0s for "icon.blue" Button to exist
+    t =    10.46s     Checking `Expect predicate `existsNoRetry == 1` for object "icon.blue" Button`
+    t =    10.46s         Checking existence of `"icon.blue" Button`
+    t =    10.52s Tap "icon.blue" Button
+    t =    10.52s     Wait for com.random.applications.unique to idle
+    t =    10.52s     Find the "icon.blue" Button
+    t =    10.55s     Check for interrupting elements affecting "icon.blue" Button
+    t =    10.57s     Synthesize event
+    t =    10.85s     Wait for com.random.applications.unique to idle
+    t =    11.20s Waiting 6.0s for Alert (First Match) to exist
+    t =    12.26s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    12.26s         Checking existence of `Alert (First Match)`
+    t =    12.28s Tap Button (Element at index 0)
+    t =    12.28s     Wait for com.random.applications.unique to idle
+    t =    12.29s     Find the Button (Element at index 0)
+    t =    12.31s     Check for interrupting elements affecting "OK" Button
+    t =    12.34s     Synthesize event
+    t =    12.63s     Wait for com.random.applications.unique to idle
+    t =    12.86s Swipe up Target Application 'com.random.applications.unique'
+    t =    12.86s     Wait for com.random.applications.unique to idle
+    t =    12.87s     Find the Target Application 'com.random.applications.unique'
+    t =    12.92s     Check for interrupting elements affecting "翻译软件" Application
+    t =    12.94s     Synthesize event
+    t =    13.35s     Wait for com.random.applications.unique to idle
+    t =    13.43s Tap "settings.appicon" Button
+    t =    13.43s     Wait for com.random.applications.unique to idle
+    t =    13.43s     Find the "settings.appicon" Button
+    t =    13.47s     Check for interrupting elements affecting "settings.appicon" Button
+    t =    13.50s     Synthesize event
+    t =    13.79s     Wait for com.random.applications.unique to idle
+    t =    14.12s Waiting 8.0s for "icon.blue" Button to exist
+    t =    15.20s     Checking `Expect predicate `existsNoRetry == 1` for object "icon.blue" Button`
+    t =    15.20s         Checking existence of `"icon.blue" Button`
+    t =    15.25s Find the "icon.blue" Button
+    t =    15.27s Tap "icon.default" Button
+    t =    15.27s     Wait for com.random.applications.unique to idle
+    t =    15.27s     Find the "icon.default" Button
+    t =    15.29s     Check for interrupting elements affecting "icon.default" Button
+    t =    15.31s     Synthesize event
+    t =    15.60s     Wait for com.random.applications.unique to idle
+    t =    15.84s Waiting 6.0s for Alert (First Match) to exist
+    t =    16.91s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    16.91s         Checking existence of `Alert (First Match)`
+    t =    16.93s Tap Button (Element at index 0)
+    t =    16.93s     Wait for com.random.applications.unique to idle
+    t =    16.94s     Find the Button (Element at index 0)
+    t =    16.96s     Check for interrupting elements affecting "OK" Button
+    t =    17.00s     Synthesize event
+    t =    17.28s     Wait for com.random.applications.unique to idle
+    t =    17.50s Tear Down
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testAppIconSwitchAndRestore]' passed (17.772 seconds).
 Test Case '-[Reference_Translator_litaoUITests.RTUITests testARShowsCapabilityStateOnSimulator]' started.
-    t =     0.01s Start Test at 2026-12-18 00:44:44.572
+    t =     0.00s Start Test at 2026-12-18 01:06:21.788
     t =     0.03s Set Up
     t =     0.03s Open com.random.applications.unique
     t =     0.03s     Launch com.random.applications.unique
-    t =     0.03s         Terminate com.random.applications.unique:75849
-objc[76148]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x700bfe0398) and /Library/Developer/CoreSimulator/Volumes/iOS_22C150/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x70113cc310). One of the two will be used. Which one is undefined.
-2026-12-18 00:44:45.682 xcodebuild[76124:21276902] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-18 00:44:45.682 xcodebuild[76124:21276902] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-18 00:44:45.700 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-    t =     1.52s         Setting up automation session
-    t =     2.13s         Wait for com.random.applications.unique to idle
-    t =     3.43s Waiting 15.0s for "home.ar" Button to exist
-    t =     4.49s     Checking `Expect predicate `existsNoRetry == 1` for object "home.ar" Button`
-    t =     4.49s         Checking existence of `"home.ar" Button`
-    t =     4.57s Tap "home.ar" Button
-    t =     4.57s     Wait for com.random.applications.unique to idle
-    t =     4.57s     Find the "home.ar" Button
-    t =     4.58s     Check for interrupting elements affecting "home.ar" Button
-    t =     4.59s     Synthesize event
-    t =     4.88s     Wait for com.random.applications.unique to idle
-    t =     5.26s Waiting 8.0s for "当前设备不支持 AR 相机" StaticText to exist
-    t =     6.34s     Checking `Expect predicate `existsNoRetry == 1` for object "当前设备不支持 AR 相机" StaticText`
-    t =     6.34s         Checking existence of `"当前设备不支持 AR 相机" StaticText`
-    t =     6.35s Find the "返回拍照" Button
-    t =     6.36s Tap "返回拍照" Button
-    t =     6.36s     Wait for com.random.applications.unique to idle
-    t =     6.36s     Find the "返回拍照" Button
-    t =     6.36s     Check for interrupting elements affecting "返回拍照" Button
-    t =     6.37s     Synthesize event
-    t =     6.66s     Wait for com.random.applications.unique to idle
-    t =     6.99s Waiting 8.0s for "home.ar" Button to exist
-    t =     8.07s     Checking `Expect predicate `existsNoRetry == 1` for object "home.ar" Button`
-    t =     8.07s         Checking existence of `"home.ar" Button`
-    t =     8.10s Tear Down
-Test Case '-[Reference_Translator_litaoUITests.RTUITests testARShowsCapabilityStateOnSimulator]' passed (8.346 seconds).
-Test Case '-[Reference_Translator_litaoUITests.RTUITests testChatStreamsAssistantReply]' started.
-    t =     0.00s Start Test at 2026-12-18 00:44:52.919
+    t =     0.03s         Terminate com.random.applications.unique:99639
+2026-12-18 01:06:21.847 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:06:21.847 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:06:22.832 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 01:06:22.832 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 01:06:22.845 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.47s         Setting up automation session
+    t =     1.96s         Wait for com.random.applications.unique to idle
+    t =     3.23s Waiting 15.0s for "home.ar" Button to exist
+    t =     4.31s     Checking `Expect predicate `existsNoRetry == 1` for object "home.ar" Button`
+    t =     4.31s         Checking existence of `"home.ar" Button`
+    t =     4.38s Tap "home.ar" Button
+    t =     4.38s     Wait for com.random.applications.unique to idle
+    t =     4.38s     Find the "home.ar" Button
+    t =     4.39s     Check for interrupting elements affecting "home.ar" Button
+    t =     4.40s     Synthesize event
+    t =     4.69s     Wait for com.random.applications.unique to idle
+    t =     5.13s Waiting 8.0s for "当前设备不支持 AR 相机" StaticText to exist
+    t =     6.21s     Checking `Expect predicate `existsNoRetry == 1` for object "当前设备不支持 AR 相机" StaticText`
+    t =     6.21s         Checking existence of `"当前设备不支持 AR 相机" StaticText`
+    t =     6.23s Find the "返回拍照" Button
+    t =     6.25s Tap "返回拍照" Button
+    t =     6.25s     Wait for com.random.applications.unique to idle
+    t =     6.25s     Find the "返回拍照" Button
+    t =     6.26s     Check for interrupting elements affecting "返回拍照" Button
+    t =     6.27s     Synthesize event
+    t =     6.55s     Wait for com.random.applications.unique to idle
+    t =     6.87s Waiting 8.0s for "home.ar" Button to exist
+    t =     7.95s     Checking `Expect predicate `existsNoRetry == 1` for object "home.ar" Button`
+    t =     7.95s         Checking existence of `"home.ar" Button`
+    t =     7.98s Tear Down
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testARShowsCapabilityStateOnSimulator]' passed (8.227 seconds).
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testChatImageQuestionUploadsAndAnswers]' started.
+    t =     0.00s Start Test at 2026-12-18 01:06:30.017
     t =     0.03s Set Up
     t =     0.03s Open com.random.applications.unique
     t =     0.03s     Launch com.random.applications.unique
-    t =     0.03s         Terminate com.random.applications.unique:76193
-2026-12-18 00:44:52.981 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:44:52.981 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:44:53.957 xcodebuild[76124:21276902] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-18 00:44:53.957 xcodebuild[76124:21276902] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-18 00:44:53.963 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-    t =     1.25s         Setting up automation session
-    t =     1.90s         Wait for com.random.applications.unique to idle
-    t =     3.15s Waiting 15.0s for "home.chat" Button to exist
-    t =     4.22s     Checking `Expect predicate `existsNoRetry == 1` for object "home.chat" Button`
-    t =     4.22s         Checking existence of `"home.chat" Button`
-    t =     4.29s Tap "home.chat" Button
-    t =     4.29s     Wait for com.random.applications.unique to idle
-    t =     4.29s     Find the "home.chat" Button
-    t =     4.31s     Check for interrupting elements affecting "home.chat" Button
-    t =     4.32s     Synthesize event
-    t =     4.60s     Wait for com.random.applications.unique to idle
-    t =     5.09s Waiting 8.0s for "chat.input" TextField to exist
-    t =     6.15s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.input" TextField`
-    t =     6.15s         Checking existence of `"chat.input" TextField`
-    t =     6.22s Tap "chat.input" TextField
-    t =     6.22s     Wait for com.random.applications.unique to idle
-    t =     6.22s     Find the "chat.input" TextField
-    t =     6.23s     Check for interrupting elements affecting "chat.input" TextField
-    t =     6.24s     Synthesize event
-<unknown>:0: warning: -[Reference_Translator_litaoUITests.RTUITests testChatStreamsAssistantReply] : Invalid frame dimension (negative or non-finite).
-    t =     6.53s     Wait for com.random.applications.unique to idle
-    t =     6.98s Type '用一句话解释什么是翻译' into "chat.input" TextField
-    t =     6.98s     Wait for com.random.applications.unique to idle
-    t =     6.99s     Find the "chat.input" TextField
-    t =     7.04s     Check for interrupting elements affecting "chat.input" TextField
-    t =     7.06s     Synthesize event
-    t =     7.44s     Wait for com.random.applications.unique to idle
-    t =     7.45s Tap "chat.send" Button
-    t =     7.45s     Wait for com.random.applications.unique to idle
-    t =     7.45s     Find the "chat.send" Button
-    t =     7.48s     Check for interrupting elements affecting "chat.send" Button
-    t =     7.50s     Synthesize event
-    t =     7.79s     Wait for com.random.applications.unique to idle
-    t =     8.21s Waiting 60.0s for "chat.assistant" StaticText to exist
-    t =     9.28s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.assistant" StaticText`
-    t =     9.28s         Checking existence of `"chat.assistant" StaticText`
-    t =     9.32s         Capturing element debug description
-    t =    10.29s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.assistant" StaticText`
-    t =    10.29s         Checking existence of `"chat.assistant" StaticText`
-    t =    10.33s Find the "chat.assistant" StaticText
-RT_CHAT_ASSISTANT=翻译是把一种语言所表达的意思准确、通顺地用另一种语言重新表达出来的活动。
-    t =    10.35s Find the "chat.assistant" StaticText
-    t =    10.36s Tear Down
-Test Case '-[Reference_Translator_litaoUITests.RTUITests testChatStreamsAssistantReply]' passed (10.580 seconds).
-Test Case '-[Reference_Translator_litaoUITests.RTUITests testHistoryEmptyStateAndFavoritesSwitch]' started.
-    t =     0.00s Start Test at 2026-12-18 00:45:03.500
-    t =     0.02s Set Up
-    t =     0.03s Open com.random.applications.unique
-    t =     0.03s     Launch com.random.applications.unique
-    t =     0.03s         Terminate com.random.applications.unique:76303
-2026-12-18 00:45:03.551 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:45:03.552 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:45:04.617 xcodebuild[76124:21276902] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-18 00:45:04.617 xcodebuild[76124:21276902] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-18 00:45:04.624 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-    t =     1.32s         Setting up automation session
-    t =     2.08s         Wait for com.random.applications.unique to idle
-    t =     3.35s Waiting 15.0s for "home.history" Button to exist
-    t =     4.43s     Checking `Expect predicate `existsNoRetry == 1` for object "home.history" Button`
-    t =     4.43s         Checking existence of `"home.history" Button`
-    t =     4.51s Tap "home.history" Button
-    t =     4.51s     Wait for com.random.applications.unique to idle
-    t =     4.51s     Find the "home.history" Button
-    t =     4.52s     Check for interrupting elements affecting "home.history" Button
-    t =     4.53s     Synthesize event
-    t =     4.82s     Wait for com.random.applications.unique to idle
-    t =     5.30s Waiting 8.0s for "历史" NavigationBar to exist
-    t =     6.37s     Checking `Expect predicate `existsNoRetry == 1` for object "历史" NavigationBar`
-    t =     6.37s         Checking existence of `"历史" NavigationBar`
-    t =     6.42s Waiting 8.0s for "创建第一条翻译后会出现在这里" StaticText to exist
-    t =     7.50s     Checking `Expect predicate `existsNoRetry == 1` for object "创建第一条翻译后会出现在这里" StaticText`
-    t =     7.50s         Checking existence of `"创建第一条翻译后会出现在这里" StaticText`
-    t =     7.52s Tap "收藏" Button
-    t =     7.52s     Wait for com.random.applications.unique to idle
-    t =     7.53s     Find the "收藏" Button
-    t =     7.55s     Check for interrupting elements affecting "收藏" Button
-    t =     7.68s     Synthesize event
-    t =     7.97s     Wait for com.random.applications.unique to idle
-    t =     8.18s Waiting 8.0s for "收藏的翻译会出现在这里" StaticText to exist
-    t =     9.26s     Checking `Expect predicate `existsNoRetry == 1` for object "收藏的翻译会出现在这里" StaticText`
-    t =     9.26s         Checking existence of `"收藏的翻译会出现在这里" StaticText`
-    t =     9.28s Tear Down
-Test Case '-[Reference_Translator_litaoUITests.RTUITests testHistoryEmptyStateAndFavoritesSwitch]' passed (9.533 seconds).
-Test Case '-[Reference_Translator_litaoUITests.RTUITests testHomeRendersAndFeatureRoutes]' started.
-    t =     0.00s Start Test at 2026-12-18 00:45:13.035
-    t =     0.03s Set Up
-    t =     0.03s Open com.random.applications.unique
-    t =     0.03s     Launch com.random.applications.unique
-    t =     0.03s         Terminate com.random.applications.unique:76402
-2026-12-18 00:45:13.095 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:45:13.096 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:45:14.075 xcodebuild[76124:21276902] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-18 00:45:14.075 xcodebuild[76124:21276902] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-18 00:45:14.080 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-    t =     1.25s         Setting up automation session
+    t =     0.03s         Terminate com.random.applications.unique:99979
+2026-12-18 01:06:30.075 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:06:30.075 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:06:31.059 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 01:06:31.059 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 01:06:31.066 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.26s         Setting up automation session
     t =     1.98s         Wait for com.random.applications.unique to idle
-    t =     3.24s Waiting 15.0s for "翻译软件" StaticText to exist
-    t =     4.29s     Checking `Expect predicate `existsNoRetry == 1` for object "翻译软件" StaticText`
-    t =     4.29s         Checking existence of `"翻译软件" StaticText`
-    t =     4.35s Checking existence of `"home.text" Button`
-    t =     4.37s Checking existence of `"home.camera" Button`
-    t =     4.38s Checking existence of `"home.chat" Button`
-    t =     4.39s Checking existence of `"home.conversation" Button`
-    t =     4.39s Tap "home.text" Button
-    t =     4.39s     Wait for com.random.applications.unique to idle
-    t =     4.40s     Find the "home.text" Button
-    t =     4.41s     Check for interrupting elements affecting "home.text" Button
-    t =     4.41s     Synthesize event
-    t =     4.70s     Wait for com.random.applications.unique to idle
-    t =     5.16s Waiting 8.0s for "文本翻译" NavigationBar to exist
-    t =     6.24s     Checking `Expect predicate `existsNoRetry == 1` for object "文本翻译" NavigationBar`
-    t =     6.24s         Checking existence of `"文本翻译" NavigationBar`
-    t =     6.31s Checking existence of `"translate.submit" Button`
-    t =     6.32s Checking existence of `Button (Element at index 0)`
-    t =     6.32s Tap Button (Element at index 0)
-    t =     6.33s     Wait for com.random.applications.unique to idle
-    t =     6.33s     Find the Button (Element at index 0)
-    t =     6.34s     Check for interrupting elements affecting "首页" Button
-    t =     6.34s     Synthesize event
-    t =     6.63s     Wait for com.random.applications.unique to idle
-    t =     6.97s Waiting 8.0s for "home.text" Button to exist
-    t =     8.05s     Checking `Expect predicate `existsNoRetry == 1` for object "home.text" Button`
-    t =     8.05s         Checking existence of `"home.text" Button`
-    t =     8.07s Tap "home.chat" Button
-    t =     8.07s     Wait for com.random.applications.unique to idle
-    t =     8.08s     Find the "home.chat" Button
-    t =     8.09s     Check for interrupting elements affecting "home.chat" Button
-    t =     8.10s     Synthesize event
-    t =     8.40s     Wait for com.random.applications.unique to idle
-    t =     8.80s Waiting 8.0s for "有什么可以帮您的？" StaticText to exist
-    t =     9.86s     Checking `Expect predicate `existsNoRetry == 1` for object "有什么可以帮您的？" StaticText`
-    t =     9.86s         Checking existence of `"有什么可以帮您的？" StaticText`
-    t =     9.90s Tap Button (Element at index 0)
-    t =     9.90s     Wait for com.random.applications.unique to idle
-    t =     9.90s     Find the Button (Element at index 0)
-    t =     9.92s     Check for interrupting elements affecting "首页" Button
-    t =     9.93s     Synthesize event
-    t =    10.22s     Wait for com.random.applications.unique to idle
-    t =    10.55s Waiting 8.0s for "home.text" Button to exist
-    t =    11.61s     Checking `Expect predicate `existsNoRetry == 1` for object "home.text" Button`
-    t =    11.61s         Checking existence of `"home.text" Button`
-    t =    11.64s Tap "home.conversation" Button
-    t =    11.64s     Wait for com.random.applications.unique to idle
-    t =    11.65s     Find the "home.conversation" Button
-    t =    11.66s     Check for interrupting elements affecting "home.conversation" Button
-    t =    11.68s     Synthesize event
-    t =    11.96s     Wait for com.random.applications.unique to idle
-    t =    12.01s Waiting 8.0s for "对话翻译" NavigationBar to exist
-    t =    13.08s     Checking `Expect predicate `existsNoRetry == 1` for object "对话翻译" NavigationBar`
-    t =    13.08s         Checking existence of `"对话翻译" NavigationBar`
-    t =    13.13s Tear Down
-Test Case '-[Reference_Translator_litaoUITests.RTUITests testHomeRendersAndFeatureRoutes]' passed (13.365 seconds).
-Test Case '-[Reference_Translator_litaoUITests.RTUITests testOnboardingThreePagesAndPaywall]' started.
-    t =     0.00s Start Test at 2026-12-18 00:45:26.401
+    t =     3.49s Waiting 90.0s for "chat.assistant" StaticText to exist
+    t =     4.55s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.assistant" StaticText`
+    t =     4.55s         Checking existence of `"chat.assistant" StaticText`
+    t =     4.65s         Capturing element debug description
+    t =     5.50s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.assistant" StaticText`
+    t =     5.50s         Checking existence of `"chat.assistant" StaticText`
+    t =     5.54s         Capturing element debug description
+    t =     6.50s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.assistant" StaticText`
+    t =     6.50s         Checking existence of `"chat.assistant" StaticText`
+    t =     6.53s         Capturing element debug description
+    t =     7.55s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.assistant" StaticText`
+    t =     7.56s         Checking existence of `"chat.assistant" StaticText`
+    t =     7.60s         Capturing element debug description
+    t =     8.57s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.assistant" StaticText`
+    t =     8.57s         Checking existence of `"chat.assistant" StaticText`
+    t =     8.61s         Capturing element debug description
+    t =     9.55s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.assistant" StaticText`
+    t =     9.55s         Checking existence of `"chat.assistant" StaticText`
+    t =     9.70s         Capturing element debug description
+    t =    10.55s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.assistant" StaticText`
+    t =    10.55s         Checking existence of `"chat.assistant" StaticText`
+    t =    10.59s         Capturing element debug description
+    t =    11.56s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.assistant" StaticText`
+    t =    11.56s         Checking existence of `"chat.assistant" StaticText`
+    t =    11.60s         Capturing element debug description
+    t =    12.57s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.assistant" StaticText`
+    t =    12.57s         Checking existence of `"chat.assistant" StaticText`
+    t =    12.59s         Capturing element debug description
+    t =    13.52s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.assistant" StaticText`
+    t =    13.52s         Checking existence of `"chat.assistant" StaticText`
+    t =    13.56s         Capturing element debug description
+    t =    14.53s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.assistant" StaticText`
+    t =    14.53s         Checking existence of `"chat.assistant" StaticText`
+    t =    14.57s Find the "chat.assistant" StaticText
+    t =    14.59s Find the "chat.assistant" StaticText
+    t =    14.60s Find the "chat.assistant" StaticText
+RT_CHAT_IMAGE_ANSWER=这张图片是一个简单的文字排版图形，主要分为两个部分：顶部：有一个蓝色的矩形横幅，里面用白色的粗体大写字母写着 "HELLO TRANSLATION"（你好 翻译）。下方：在白色的背景上，有一句黑色的英文短句："A green apple on a wooden table"（一个绿色的苹果放在木桌上）。整张图片并没有真实出现苹果或桌子，只是纯粹的文本展示，看起来像是一个翻译软件或网站的界面截图。
+    t =    14.62s Tear Down
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testChatImageQuestionUploadsAndAnswers]' passed (14.827 seconds).
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testChatStreamsAssistantReply]' started.
+    t =     0.00s Start Test at 2026-12-18 01:06:44.844
     t =     0.03s Set Up
     t =     0.03s Open com.random.applications.unique
     t =     0.03s     Launch com.random.applications.unique
-    t =     0.03s         Terminate com.random.applications.unique:76524
-2026-12-18 00:45:26.460 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:45:26.460 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:45:27.536 xcodebuild[76124:21276902] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-18 00:45:27.536 xcodebuild[76124:21276902] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-18 00:45:27.544 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-    t =     1.34s         Setting up automation session
-    t =     2.04s         Wait for com.random.applications.unique to idle
-    t =     3.29s Waiting 15.0s for "onboarding.continue" Button to exist
-    t =     4.32s     Checking `Expect predicate `existsNoRetry == 1` for object "onboarding.continue" Button`
-    t =     4.32s         Checking existence of `"onboarding.continue" Button`
-    t =     4.40s Checking existence of `"一句话，翻遍世界" StaticText`
-    t =     4.42s Tap "onboarding.continue" Button
+    t =     0.03s         Terminate com.random.applications.unique:193
+2026-12-18 01:06:44.902 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:06:44.903 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:06:45.964 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 01:06:45.964 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 01:06:45.974 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.54s         Setting up automation session
+    t =     2.03s         Wait for com.random.applications.unique to idle
+    t =     3.29s Waiting 15.0s for "home.chat" Button to exist
+    t =     4.36s     Checking `Expect predicate `existsNoRetry == 1` for object "home.chat" Button`
+    t =     4.36s         Checking existence of `"home.chat" Button`
+    t =     4.42s Tap "home.chat" Button
     t =     4.42s     Wait for com.random.applications.unique to idle
-    t =     4.42s     Find the "onboarding.continue" Button
-    t =     4.43s     Check for interrupting elements affecting "onboarding.continue" Button
-    t =     4.44s     Synthesize event
-    t =     4.72s     Wait for com.random.applications.unique to idle
-    t =     4.73s Waiting 8.0s for "拍下来，说出来" StaticText to exist
-    t =     5.79s     Checking `Expect predicate `existsNoRetry == 1` for object "拍下来，说出来" StaticText`
-    t =     5.79s         Checking existence of `"拍下来，说出来" StaticText`
-    t =     5.83s Tap "onboarding.continue" Button
-    t =     5.83s     Wait for com.random.applications.unique to idle
-    t =     5.83s     Find the "onboarding.continue" Button
-    t =     5.85s     Check for interrupting elements affecting "onboarding.continue" Button
-    t =     5.86s     Synthesize event
-    t =     6.15s     Wait for com.random.applications.unique to idle
-    t =     6.15s Waiting 8.0s for "解锁全部翻译能力" StaticText to exist
-    t =     7.21s     Checking `Expect predicate `existsNoRetry == 1` for object "解锁全部翻译能力" StaticText`
-    t =     7.21s         Checking existence of `"解锁全部翻译能力" StaticText`
-    t =     7.26s Find the "paywall.cta" Button
-    t =     7.29s Tap "paywall.close" Button
-    t =     7.29s     Wait for com.random.applications.unique to idle
-    t =     7.29s     Find the "paywall.close" Button
-    t =     7.30s     Check for interrupting elements affecting "paywall.close" Button
-    t =     7.32s     Synthesize event
-    t =     7.60s     Wait for com.random.applications.unique to idle
-    t =     7.92s Waiting 10.0s for "翻译软件" StaticText to exist
-    t =     9.00s     Checking `Expect predicate `existsNoRetry == 1` for object "翻译软件" StaticText`
-    t =     9.00s         Checking existence of `"翻译软件" StaticText`
-    t =     9.02s Tear Down
-Test Case '-[Reference_Translator_litaoUITests.RTUITests testOnboardingThreePagesAndPaywall]' passed (9.248 seconds).
-Test Case '-[Reference_Translator_litaoUITests.RTUITests testSettingsAndPaywallSingleScreen]' started.
-    t =     0.00s Start Test at 2026-12-18 00:45:35.650
+    t =     4.42s     Find the "home.chat" Button
+    t =     4.44s     Check for interrupting elements affecting "home.chat" Button
+    t =     4.45s     Synthesize event
+    t =     4.74s     Wait for com.random.applications.unique to idle
+    t =     5.22s Waiting 8.0s for "chat.input" TextField to exist
+    t =     6.30s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.input" TextField`
+    t =     6.30s         Checking existence of `"chat.input" TextField`
+    t =     6.37s Tap "chat.input" TextField
+    t =     6.37s     Wait for com.random.applications.unique to idle
+    t =     6.37s     Find the "chat.input" TextField
+    t =     6.38s     Check for interrupting elements affecting "chat.input" TextField
+    t =     6.39s     Synthesize event
+    t =     6.68s     Wait for com.random.applications.unique to idle
+<unknown>:0: warning: -[Reference_Translator_litaoUITests.RTUITests testChatStreamsAssistantReply] : Invalid frame dimension (negative or non-finite).
+    t =     7.24s Type '用一句话解释什么是翻译' into "chat.input" TextField
+    t =     7.24s     Wait for com.random.applications.unique to idle
+    t =     7.71s     Find the "chat.input" TextField
+    t =     7.78s     Check for interrupting elements affecting "chat.input" TextField
+    t =     7.80s     Synthesize event
+    t =     8.18s     Wait for com.random.applications.unique to idle
+    t =     8.18s Tap "chat.send" Button
+    t =     8.18s     Wait for com.random.applications.unique to idle
+    t =     8.19s     Find the "chat.send" Button
+    t =     8.21s     Check for interrupting elements affecting "chat.send" Button
+    t =     8.22s     Synthesize event
+    t =     8.51s     Wait for com.random.applications.unique to idle
+    t =     8.92s Waiting 60.0s for "chat.assistant" StaticText to exist
+    t =     9.99s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.assistant" StaticText`
+    t =     9.99s         Checking existence of `"chat.assistant" StaticText`
+    t =    10.03s         Capturing element debug description
+    t =    11.00s     Checking `Expect predicate `existsNoRetry == 1` for object "chat.assistant" StaticText`
+    t =    11.00s         Checking existence of `"chat.assistant" StaticText`
+    t =    11.04s Find the "chat.assistant" StaticText
+RT_CHAT_ASSISTANT=翻译是把一种语言所表达的意义用另一种语言准确、通顺地重新表达出来的活动。
+    t =    11.06s Find the "chat.assistant" StaticText
+    t =    11.08s Tear Down
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testChatStreamsAssistantReply]' passed (11.297 seconds).
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testDeepLinkRoutesAndUnsupportedLink]' started.
+    t =     0.00s Start Test at 2026-12-18 01:06:56.142
     t =     0.03s Set Up
     t =     0.03s Open com.random.applications.unique
     t =     0.03s     Launch com.random.applications.unique
-    t =     0.03s         Terminate com.random.applications.unique:76693
-2026-12-18 00:45:35.707 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:45:35.707 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:45:36.693 xcodebuild[76124:21276902] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-18 00:45:36.693 xcodebuild[76124:21276902] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-18 00:45:36.698 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-    t =     1.25s         Setting up automation session
-    t =     1.97s         Wait for com.random.applications.unique to idle
-    t =     3.23s Waiting 15.0s for "home.settings" Button to exist
-    t =     4.30s     Checking `Expect predicate `existsNoRetry == 1` for object "home.settings" Button`
-    t =     4.30s         Checking existence of `"home.settings" Button`
-    t =     4.37s Tap "home.settings" Button
+    t =     0.03s         Terminate com.random.applications.unique:430
+2026-12-18 01:06:56.210 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:06:56.210 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:06:57.257 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 01:06:57.257 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 01:06:57.262 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.53s         Setting up automation session
+    t =     2.01s         Wait for com.random.applications.unique to idle
+    t =     3.28s Waiting 15.0s for "home.text" Button to exist
+    t =     4.34s     Checking `Expect predicate `existsNoRetry == 1` for object "home.text" Button`
+    t =     4.34s         Checking existence of `"home.text" Button`
+    t =     4.41s Open com.random.applications.unique with URL translatelitao://translate
+    t =     4.41s     Launch com.random.applications.unique
+2026-12-18 01:07:00.555 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 01:07:00.555 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 01:07:00.560 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:00.586 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:00.586 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     4.62s         Setting up automation session
+    t =     5.33s         Wait for com.random.applications.unique to idle
+    t =     6.71s Waiting 8.0s for "文本翻译" NavigationBar to exist
+    t =     7.78s     Checking `Expect predicate `existsNoRetry == 1` for object "文本翻译" NavigationBar`
+    t =     7.78s         Checking existence of `"文本翻译" NavigationBar`
+    t =     7.87s Open com.random.applications.unique with URL translatelitao://favorites
+    t =     7.87s     Launch com.random.applications.unique
+2026-12-18 01:07:04.018 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 01:07:04.019 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 01:07:04.023 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:04.036 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:04.036 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     8.08s         Setting up automation session
+    t =     8.78s         Wait for com.random.applications.unique to idle
+    t =    10.04s Waiting 8.0s for "收藏" NavigationBar to exist
+    t =    11.09s     Checking `Expect predicate `existsNoRetry == 1` for object "收藏" NavigationBar`
+    t =    11.10s         Checking existence of `"收藏" NavigationBar`
+    t =    11.16s Open com.random.applications.unique with URL translatelitao://not-supported
+    t =    11.16s     Launch com.random.applications.unique
+2026-12-18 01:07:07.303 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 01:07:07.303 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 01:07:07.309 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:07.327 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:07.328 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =    11.37s         Setting up automation session
+    t =    12.06s         Wait for com.random.applications.unique to idle
+    t =    13.32s Waiting 6.0s for "该链接暂不支持" StaticText to exist
+    t =    14.38s     Checking `Expect predicate `existsNoRetry == 1` for object "该链接暂不支持" StaticText`
+    t =    14.38s         Checking existence of `"该链接暂不支持" StaticText`
+    t =    14.45s Tear Down
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testDeepLinkRoutesAndUnsupportedLink]' passed (14.674 seconds).
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testHistoryEmptyStateAndFavoritesSwitch]' started.
+    t =     0.00s Start Test at 2026-12-18 01:07:10.817
+    t =     0.03s Set Up
+    t =     0.03s Open com.random.applications.unique
+    t =     0.03s     Launch com.random.applications.unique
+    t =     0.03s         Terminate com.random.applications.unique:774
+2026-12-18 01:07:10.874 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:10.874 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:11.938 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 01:07:11.938 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 01:07:11.942 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.33s         Setting up automation session
+    t =     2.04s         Wait for com.random.applications.unique to idle
+    t =     3.29s Waiting 15.0s for "home.history" Button to exist
+    t =     4.34s     Checking `Expect predicate `existsNoRetry == 1` for object "home.history" Button`
+    t =     4.34s         Checking existence of `"home.history" Button`
+    t =     4.37s Tap "home.history" Button
     t =     4.37s     Wait for com.random.applications.unique to idle
-    t =     4.37s     Find the "home.settings" Button
-    t =     4.39s     Check for interrupting elements affecting "home.settings" Button
+    t =     4.37s     Find the "home.history" Button
+    t =     4.38s     Check for interrupting elements affecting "home.history" Button
     t =     4.39s     Synthesize event
     t =     4.68s     Wait for com.random.applications.unique to idle
-    t =     4.73s Waiting 8.0s for "设置" NavigationBar to exist
-    t =     5.79s     Checking `Expect predicate `existsNoRetry == 1` for object "设置" NavigationBar`
-    t =     5.79s         Checking existence of `"设置" NavigationBar`
-    t =     5.86s Tap "settings.membership" Button
-    t =     5.86s     Wait for com.random.applications.unique to idle
-    t =     5.86s     Find the "settings.membership" Button
-    t =     5.89s     Check for interrupting elements affecting "settings.membership" Button
-    t =     5.91s     Synthesize event
-    t =     6.19s     Wait for com.random.applications.unique to idle
-    t =     6.59s Waiting 8.0s for "解锁全部翻译能力" StaticText to exist
-    t =     7.66s     Checking `Expect predicate `existsNoRetry == 1` for object "解锁全部翻译能力" StaticText`
-    t =     7.66s         Checking existence of `"解锁全部翻译能力" StaticText`
-    t =     7.71s Find the "paywall.cta" Button
-    t =     7.75s Find the "paywall.restore" Button
-    t =     7.77s Find the "paywall.close" Button
-    t =     7.79s Find the Window (First Match)
-    t =     7.80s Find the "paywall.cta" Button
-    t =     7.83s Find the "paywall.close" Button
-    t =     7.85s Tap "paywall.close" Button
-    t =     7.85s     Wait for com.random.applications.unique to idle
-    t =     7.85s     Find the "paywall.close" Button
-    t =     7.87s     Check for interrupting elements affecting "paywall.close" Button
-    t =     7.89s     Synthesize event
-    t =     8.18s     Wait for com.random.applications.unique to idle
-    t =     8.51s Waiting 8.0s for "设置" NavigationBar to exist
-    t =     9.56s     Checking `Expect predicate `existsNoRetry == 1` for object "设置" NavigationBar`
-    t =     9.56s         Checking existence of `"设置" NavigationBar`
-    t =     9.61s Checking existence of `"settings.membership" Button`
-    t =     9.64s Tear Down
-Test Case '-[Reference_Translator_litaoUITests.RTUITests testSettingsAndPaywallSingleScreen]' passed (9.858 seconds).
-Test Case '-[Reference_Translator_litaoUITests.RTUITests testTextTranslationAgainstLiveService]' started.
-    t =     0.00s Start Test at 2026-12-18 00:45:45.509
+    t =     4.69s Waiting 8.0s for "历史" NavigationBar to exist
+    t =     5.76s     Checking `Expect predicate `existsNoRetry == 1` for object "历史" NavigationBar`
+    t =     5.76s         Checking existence of `"历史" NavigationBar`
+    t =     5.78s Waiting 8.0s for "创建第一条翻译后会出现在这里" StaticText to exist
+    t =     6.84s     Checking `Expect predicate `existsNoRetry == 1` for object "创建第一条翻译后会出现在这里" StaticText`
+    t =     6.84s         Checking existence of `"创建第一条翻译后会出现在这里" StaticText`
+    t =     6.86s Tap "收藏" Button
+    t =     6.86s     Wait for com.random.applications.unique to idle
+    t =     6.87s     Find the "收藏" Button
+    t =     6.89s     Check for interrupting elements affecting "收藏" Button
+    t =     6.90s     Synthesize event
+    t =     7.19s     Wait for com.random.applications.unique to idle
+    t =     7.40s Waiting 8.0s for "收藏的翻译会出现在这里" StaticText to exist
+    t =     8.48s     Checking `Expect predicate `existsNoRetry == 1` for object "收藏的翻译会出现在这里" StaticText`
+    t =     8.48s         Checking existence of `"收藏的翻译会出现在这里" StaticText`
+    t =     8.51s Tear Down
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testHistoryEmptyStateAndFavoritesSwitch]' passed (8.734 seconds).
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testHomeRendersAndFeatureRoutes]' started.
+    t =     0.00s Start Test at 2026-12-18 01:07:19.552
     t =     0.03s Set Up
     t =     0.03s Open com.random.applications.unique
     t =     0.03s     Launch com.random.applications.unique
-    t =     0.03s         Terminate com.random.applications.unique:76836
-2026-12-18 00:45:45.571 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:45:45.571 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:45:46.624 xcodebuild[76124:21276902] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-2026-12-18 00:45:46.624 xcodebuild[76124:21276902] [MT] IDELaunchParametersSnapshot: no debugger version
-2026-12-18 00:45:46.629 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-    t =     1.32s         Setting up automation session
-    t =     2.00s         Wait for com.random.applications.unique to idle
-    t =     3.25s Waiting 15.0s for "home.text" Button to exist
-    t =     4.28s     Checking `Expect predicate `existsNoRetry == 1` for object "home.text" Button`
-    t =     4.28s         Checking existence of `"home.text" Button`
-    t =     4.36s Tap "home.text" Button
-    t =     4.36s     Wait for com.random.applications.unique to idle
-    t =     4.36s     Find the "home.text" Button
-    t =     4.37s     Check for interrupting elements affecting "home.text" Button
-    t =     4.38s     Synthesize event
-    t =     4.67s     Wait for com.random.applications.unique to idle
-    t =     5.14s Waiting 8.0s for "translate.input" TextView to exist
-    t =     6.19s     Checking `Expect predicate `existsNoRetry == 1` for object "translate.input" TextView`
-    t =     6.19s         Checking existence of `"translate.input" TextView`
-    t =     6.25s Tap "translate.input" TextView
-    t =     6.25s     Wait for com.random.applications.unique to idle
-    t =     6.25s     Find the "translate.input" TextView
-    t =     6.26s     Check for interrupting elements affecting "translate.input" TextView
-    t =     6.27s     Synthesize event
+    t =     0.03s         Terminate com.random.applications.unique:828
+2026-12-18 01:07:19.638 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:19.638 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:20.602 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 01:07:20.602 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 01:07:20.608 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.26s         Setting up automation session
+    t =     1.95s         Wait for com.random.applications.unique to idle
+    t =     3.20s Waiting 15.0s for "翻译软件" StaticText to exist
+    t =     4.22s     Checking `Expect predicate `existsNoRetry == 1` for object "翻译软件" StaticText`
+    t =     4.22s         Checking existence of `"翻译软件" StaticText`
+    t =     4.28s Checking existence of `"home.text" Button`
+    t =     4.30s Checking existence of `"home.camera" Button`
+    t =     4.31s Checking existence of `"home.chat" Button`
+    t =     4.31s Checking existence of `"home.conversation" Button`
+    t =     4.32s Tap "home.text" Button
+    t =     4.32s     Wait for com.random.applications.unique to idle
+    t =     4.32s     Find the "home.text" Button
+    t =     4.33s     Check for interrupting elements affecting "home.text" Button
+    t =     4.34s     Synthesize event
+    t =     4.63s     Wait for com.random.applications.unique to idle
+    t =     5.10s Waiting 8.0s for "文本翻译" NavigationBar to exist
+    t =     6.15s     Checking `Expect predicate `existsNoRetry == 1` for object "文本翻译" NavigationBar`
+    t =     6.15s         Checking existence of `"文本翻译" NavigationBar`
+    t =     6.22s Checking existence of `"translate.submit" Button`
+    t =     6.24s Checking existence of `Button (Element at index 0)`
+    t =     6.24s Tap Button (Element at index 0)
+    t =     6.24s     Wait for com.random.applications.unique to idle
+    t =     6.24s     Find the Button (Element at index 0)
+    t =     6.25s     Check for interrupting elements affecting "首页" Button
+    t =     6.26s     Synthesize event
+    t =     6.54s     Wait for com.random.applications.unique to idle
+    t =     6.89s Waiting 8.0s for "home.text" Button to exist
+    t =     7.95s     Checking `Expect predicate `existsNoRetry == 1` for object "home.text" Button`
+    t =     7.95s         Checking existence of `"home.text" Button`
+    t =     7.98s Tap "home.chat" Button
+    t =     7.98s     Wait for com.random.applications.unique to idle
+    t =     7.99s     Find the "home.chat" Button
+    t =     8.00s     Check for interrupting elements affecting "home.chat" Button
+    t =     8.02s     Synthesize event
+    t =     8.31s     Wait for com.random.applications.unique to idle
+    t =     8.71s Waiting 8.0s for "有什么可以帮您的？" StaticText to exist
+    t =     9.77s     Checking `Expect predicate `existsNoRetry == 1` for object "有什么可以帮您的？" StaticText`
+    t =     9.77s         Checking existence of `"有什么可以帮您的？" StaticText`
+    t =     9.82s Tap Button (Element at index 0)
+    t =     9.82s     Wait for com.random.applications.unique to idle
+    t =     9.82s     Find the Button (Element at index 0)
+    t =     9.83s     Check for interrupting elements affecting "首页" Button
+    t =     9.84s     Synthesize event
+    t =    10.13s     Wait for com.random.applications.unique to idle
+    t =    10.47s Waiting 8.0s for "home.text" Button to exist
+    t =    11.52s     Checking `Expect predicate `existsNoRetry == 1` for object "home.text" Button`
+    t =    11.52s         Checking existence of `"home.text" Button`
+    t =    11.55s Tap "home.conversation" Button
+    t =    11.55s     Wait for com.random.applications.unique to idle
+    t =    11.56s     Find the "home.conversation" Button
+    t =    11.57s     Check for interrupting elements affecting "home.conversation" Button
+    t =    11.58s     Synthesize event
+    t =    11.87s     Wait for com.random.applications.unique to idle
+    t =    11.89s Waiting 8.0s for "对话翻译" NavigationBar to exist
+    t =    12.94s     Checking `Expect predicate `existsNoRetry == 1` for object "对话翻译" NavigationBar`
+    t =    12.94s         Checking existence of `"对话翻译" NavigationBar`
+    t =    12.99s Tear Down
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testHomeRendersAndFeatureRoutes]' passed (13.221 seconds).
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testOnboardingThreePagesAndPaywall]' started.
+    t =     0.00s Start Test at 2026-12-18 01:07:32.775
+    t =     0.03s Set Up
+    t =     0.03s Open com.random.applications.unique
+    t =     0.03s     Launch com.random.applications.unique
+    t =     0.03s         Terminate com.random.applications.unique:1027
+2026-12-18 01:07:32.832 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:32.832 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:33.888 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 01:07:33.888 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 01:07:33.894 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.33s         Setting up automation session
+    t =     1.99s         Wait for com.random.applications.unique to idle
+    t =     3.24s Waiting 15.0s for "onboarding.continue" Button to exist
+    t =     4.30s     Checking `Expect predicate `existsNoRetry == 1` for object "onboarding.continue" Button`
+    t =     4.31s         Checking existence of `"onboarding.continue" Button`
+    t =     4.40s Checking existence of `"一句话，翻遍世界" StaticText`
+    t =     4.41s Tap "onboarding.continue" Button
+    t =     4.41s     Wait for com.random.applications.unique to idle
+    t =     4.41s     Find the "onboarding.continue" Button
+    t =     4.42s     Check for interrupting elements affecting "onboarding.continue" Button
+    t =     4.44s     Synthesize event
+    t =     4.72s     Wait for com.random.applications.unique to idle
+    t =     4.80s Waiting 8.0s for "拍下来，说出来" StaticText to exist
+    t =     5.86s     Checking `Expect predicate `existsNoRetry == 1` for object "拍下来，说出来" StaticText`
+    t =     5.86s         Checking existence of `"拍下来，说出来" StaticText`
+    t =     5.90s Tap "onboarding.continue" Button
+    t =     5.90s     Wait for com.random.applications.unique to idle
+    t =     5.90s     Find the "onboarding.continue" Button
+    t =     5.91s     Check for interrupting elements affecting "onboarding.continue" Button
+    t =     5.92s     Synthesize event
+    t =     6.21s     Wait for com.random.applications.unique to idle
+    t =     6.21s Waiting 8.0s for "解锁全部翻译能力" StaticText to exist
+    t =     7.27s     Checking `Expect predicate `existsNoRetry == 1` for object "解锁全部翻译能力" StaticText`
+    t =     7.27s         Checking existence of `"解锁全部翻译能力" StaticText`
+    t =     7.31s Find the "paywall.cta" Button
+    t =     7.33s Tap "paywall.close" Button
+    t =     7.33s     Wait for com.random.applications.unique to idle
+    t =     7.33s     Find the "paywall.close" Button
+    t =     7.35s     Check for interrupting elements affecting "paywall.close" Button
+    t =     7.36s     Synthesize event
+    t =     7.65s     Wait for com.random.applications.unique to idle
+    t =     7.97s Waiting 10.0s for "翻译软件" StaticText to exist
+    t =     9.02s     Checking `Expect predicate `existsNoRetry == 1` for object "翻译软件" StaticText`
+    t =     9.02s         Checking existence of `"翻译软件" StaticText`
+    t =     9.05s Tear Down
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testOnboardingThreePagesAndPaywall]' passed (9.300 seconds).
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testPremiumModelGateCloseDoesNotContinue]' started.
+    t =     0.00s Start Test at 2026-12-18 01:07:42.075
+    t =     0.03s Set Up
+    t =     0.05s Open com.random.applications.unique
+    t =     0.05s     Launch com.random.applications.unique
+    t =     0.05s         Terminate com.random.applications.unique:1229
+2026-12-18 01:07:42.137867+0800 Reference_Translator_litaoUITests-Runner[99609:21377090] [Default] [dede24eb] Request failed with error Error Domain=StoreKit_Shared.StoreKitInternalError Code=7 "(null)"
+2026-12-18 01:07:42.138045+0800 Reference_Translator_litaoUITests-Runner[99609:21377090] [Default] [ced2d9ce] Request failed with error Error Domain=StoreKit_Shared.StoreKitInternalError Code=7 "(null)"
+2026-12-18 01:07:42.139129+0800 Reference_Translator_litaoUITests-Runner[99609:21377099] [Default] [dede24eb] Error updating Storefront: Error Domain=StoreKit_Shared.StoreKitInternalError Code=7 "(null)"
+2026-12-18 01:07:42.139281+0800 Reference_Translator_litaoUITests-Runner[99609:21377090] [Default] [ced2d9ce] Error updating Storefront: Error Domain=StoreKit_Shared.StoreKitInternalError Code=7 "(null)"
+2026-12-18 01:07:42.142 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:42.143 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:43.215 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 01:07:43.215 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 01:07:43.220 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.35s         Setting up automation session
+    t =     2.05s         Wait for com.random.applications.unique to idle
+    t =     3.39s Waiting 15.0s for "翻译模型" NavigationBar to exist
+    t =     4.44s     Checking `Expect predicate `existsNoRetry == 1` for object "翻译模型" NavigationBar`
+    t =     4.44s         Checking existence of `"翻译模型" NavigationBar`
+    t =     4.52s Waiting 8.0s for "model.rtDeepSeek" Button to exist
+    t =     5.55s     Checking `Expect predicate `existsNoRetry == 1` for object "model.rtDeepSeek" Button`
+    t =     5.56s         Checking existence of `"model.rtDeepSeek" Button`
+    t =     5.59s Tap "model.rtDeepSeek" Button
+    t =     5.59s     Wait for com.random.applications.unique to idle
+    t =     5.59s     Find the "model.rtDeepSeek" Button
+    t =     5.61s     Check for interrupting elements affecting "model.rtDeepSeek" Button
+    t =     5.63s     Synthesize event
+    t =     5.92s     Wait for com.random.applications.unique to idle
+    t =     6.31s Waiting 8.0s for "解锁全部翻译能力" StaticText to exist
+    t =     7.39s     Checking `Expect predicate `existsNoRetry == 1` for object "解锁全部翻译能力" StaticText`
+    t =     7.39s         Checking existence of `"解锁全部翻译能力" StaticText`
+    t =     7.44s Tap "paywall.close" Button
+    t =     7.44s     Wait for com.random.applications.unique to idle
+    t =     7.44s     Find the "paywall.close" Button
+    t =     7.46s     Check for interrupting elements affecting "paywall.close" Button
+    t =     7.47s     Synthesize event
+    t =     7.76s     Wait for com.random.applications.unique to idle
+    t =     8.09s Waiting 8.0s for "翻译模型" NavigationBar to exist
+    t =     9.15s     Checking `Expect predicate `existsNoRetry == 1` for object "翻译模型" NavigationBar`
+    t =     9.16s         Checking existence of `"翻译模型" NavigationBar`
+    t =     9.19s Find the "model.rtVolcano" Button
+    t =     9.20s Find the "model.rtDeepSeek" Button
+    t =     9.22s Tear Down
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testPremiumModelGateCloseDoesNotContinue]' passed (9.432 seconds).
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testSettingsAndPaywallSingleScreen]' started.
+    t =     0.00s Start Test at 2026-12-18 01:07:51.508
+    t =     0.03s Set Up
+    t =     0.03s Open com.random.applications.unique
+    t =     0.03s     Launch com.random.applications.unique
+    t =     0.03s         Terminate com.random.applications.unique:1394
+2026-12-18 01:07:51.566 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:51.566 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:07:52.632 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 01:07:52.632 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 01:07:52.637 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.33s         Setting up automation session
+    t =     2.02s         Wait for com.random.applications.unique to idle
+    t =     3.27s Waiting 15.0s for "home.settings" Button to exist
+    t =     4.34s     Checking `Expect predicate `existsNoRetry == 1` for object "home.settings" Button`
+    t =     4.34s         Checking existence of `"home.settings" Button`
+    t =     4.41s Tap "home.settings" Button
+    t =     4.41s     Wait for com.random.applications.unique to idle
+    t =     4.41s     Find the "home.settings" Button
+    t =     4.42s     Check for interrupting elements affecting "home.settings" Button
+    t =     4.43s     Synthesize event
+    t =     4.72s     Wait for com.random.applications.unique to idle
+    t =     4.76s Waiting 8.0s for "设置" NavigationBar to exist
+    t =     5.81s     Checking `Expect predicate `existsNoRetry == 1` for object "设置" NavigationBar`
+    t =     5.81s         Checking existence of `"设置" NavigationBar`
+    t =     5.88s Tap "settings.membership" Button
+    t =     5.88s     Wait for com.random.applications.unique to idle
+    t =     5.88s     Find the "settings.membership" Button
+    t =     5.90s     Check for interrupting elements affecting "settings.membership" Button
+    t =     5.92s     Synthesize event
+    t =     6.20s     Wait for com.random.applications.unique to idle
+    t =     6.59s Waiting 8.0s for "解锁全部翻译能力" StaticText to exist
+    t =     7.64s     Checking `Expect predicate `existsNoRetry == 1` for object "解锁全部翻译能力" StaticText`
+    t =     7.64s         Checking existence of `"解锁全部翻译能力" StaticText`
+    t =     7.70s Find the "paywall.cta" Button
+    t =     7.73s Find the "paywall.restore" Button
+    t =     7.75s Find the "paywall.close" Button
+    t =     7.78s Find the Window (First Match)
+    t =     7.78s Find the "paywall.cta" Button
+    t =     7.81s Find the "paywall.close" Button
+    t =     7.83s Tap "paywall.close" Button
+    t =     7.83s     Wait for com.random.applications.unique to idle
+    t =     7.83s     Find the "paywall.close" Button
+    t =     7.86s     Check for interrupting elements affecting "paywall.close" Button
+    t =     7.88s     Synthesize event
+    t =     8.16s     Wait for com.random.applications.unique to idle
+    t =     8.49s Waiting 8.0s for "设置" NavigationBar to exist
+    t =     9.55s     Checking `Expect predicate `existsNoRetry == 1` for object "设置" NavigationBar`
+    t =     9.56s         Checking existence of `"设置" NavigationBar`
+    t =     9.60s Checking existence of `"settings.membership" Button`
+    t =     9.63s Tear Down
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testSettingsAndPaywallSingleScreen]' passed (9.841 seconds).
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testTextTranslationAgainstLiveService]' started.
+    t =     0.00s Start Test at 2026-12-18 01:08:01.350
+    t =     0.03s Set Up
+    t =     0.03s Open com.random.applications.unique
+    t =     0.03s     Launch com.random.applications.unique
+    t =     0.03s         Terminate com.random.applications.unique:1479
+2026-12-18 01:08:01.409 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:08:01.409 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:08:02.472 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-18 01:08:02.472 xcodebuild[99586:21376808] [MT] IDELaunchParametersSnapshot: no debugger version
+2026-12-18 01:08:02.477 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     1.33s         Setting up automation session
+    t =     2.02s         Wait for com.random.applications.unique to idle
+    t =     3.26s Waiting 15.0s for "home.text" Button to exist
+    t =     4.32s     Checking `Expect predicate `existsNoRetry == 1` for object "home.text" Button`
+    t =     4.32s         Checking existence of `"home.text" Button`
+    t =     4.39s Tap "home.text" Button
+    t =     4.39s     Wait for com.random.applications.unique to idle
+    t =     4.39s     Find the "home.text" Button
+    t =     4.41s     Check for interrupting elements affecting "home.text" Button
+    t =     4.42s     Synthesize event
+    t =     4.70s     Wait for com.random.applications.unique to idle
+    t =     5.17s Waiting 8.0s for "translate.input" TextView to exist
+    t =     6.23s     Checking `Expect predicate `existsNoRetry == 1` for object "translate.input" TextView`
+    t =     6.23s         Checking existence of `"translate.input" TextView`
+    t =     6.30s Tap "translate.input" TextView
+    t =     6.30s     Wait for com.random.applications.unique to idle
+    t =     6.30s     Find the "translate.input" TextView
+    t =     6.32s     Check for interrupting elements affecting "translate.input" TextView
+    t =     6.33s     Synthesize event
 <unknown>:0: warning: -[Reference_Translator_litaoUITests.RTUITests testTextTranslationAgainstLiveService] : Invalid frame dimension (negative or non-finite).
-    t =     6.56s     Wait for com.random.applications.unique to idle
-    t =     7.01s Type 'Hello, how are you?' into "translate.input" TextView
-    t =     7.01s     Wait for com.random.applications.unique to idle
-    t =     7.02s     Find the "translate.input" TextView
-    t =     7.07s     Check for interrupting elements affecting "translate.input" TextView
-    t =     7.09s     Synthesize event
-    t =     7.61s     Wait for com.random.applications.unique to idle
-    t =     7.61s Tap "translate.submit" Button
-    t =     7.61s     Wait for com.random.applications.unique to idle
-    t =     7.61s     Find the "translate.submit" Button
-    t =     7.63s     Check for interrupting elements affecting "translate.submit" Button
-    t =     7.65s     Synthesize event
-    t =     7.94s     Wait for com.random.applications.unique to idle
-    t =     8.28s Waiting 45.0s for "translate.result" StaticText to exist
-    t =     9.34s     Checking `Expect predicate `existsNoRetry == 1` for object "translate.result" StaticText`
-    t =     9.34s         Checking existence of `"translate.result" StaticText`
-    t =     9.36s Find the "translate.result" StaticText
-    t =     9.37s Find the "translate.result" StaticText
+    t =     6.61s     Wait for com.random.applications.unique to idle
+    t =     7.09s Type 'Hello, how are you?' into "translate.input" TextView
+    t =     7.09s     Wait for com.random.applications.unique to idle
+    t =     7.09s     Find the "translate.input" TextView
+    t =     7.15s     Check for interrupting elements affecting "translate.input" TextView
+    t =     7.17s     Synthesize event
+    t =     7.69s     Wait for com.random.applications.unique to idle
+    t =     7.69s Tap "translate.submit" Button
+    t =     7.69s     Wait for com.random.applications.unique to idle
+    t =     7.70s     Find the "translate.submit" Button
+    t =     7.74s     Check for interrupting elements affecting "translate.submit" Button
+    t =     7.76s     Synthesize event
+    t =     8.05s     Wait for com.random.applications.unique to idle
+    t =     8.40s Waiting 45.0s for "translate.result" StaticText to exist
+    t =     9.44s     Checking `Expect predicate `existsNoRetry == 1` for object "translate.result" StaticText`
+    t =     9.44s         Checking existence of `"translate.result" StaticText`
+    t =     9.51s Find the "translate.result" StaticText
+    t =     9.55s Find the "translate.result" StaticText
 RT_TRANSLATION_RESULT=喂，你好吗？
-    t =     9.38s Tear Down
-Test Case '-[Reference_Translator_litaoUITests.RTUITests testTextTranslationAgainstLiveService]' passed (9.605 seconds).
-Test Suite 'RTUITests' passed at 2026-12-18 00:45:55.114.
-	 Executed 7 tests, with 0 failures (0 unexpected) in 70.536 (70.548) seconds
-Test Suite 'Reference_Translator_litaoUITests.xctest' passed at 2026-12-18 00:45:55.115.
-	 Executed 7 tests, with 0 failures (0 unexpected) in 70.536 (70.549) seconds
-Test Suite 'All tests' passed at 2026-12-18 00:45:55.116.
-	 Executed 7 tests, with 0 failures (0 unexpected) in 70.536 (70.550) seconds
-2026-12-18 00:45:55.173 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:45:55.173 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:45:55.191 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-12-18 00:45:55.191 xcodebuild[76124:21276902] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+    t =     9.56s Tear Down
+Test Case '-[Reference_Translator_litaoUITests.RTUITests testTextTranslationAgainstLiveService]' passed (9.785 seconds).
+Test Suite 'RTUITests' passed at 2026-12-18 01:08:11.135.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 127.110 (127.120) seconds
+Test Suite 'Reference_Translator_litaoUITests.xctest' passed at 2026-12-18 01:08:11.136.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 127.110 (127.121) seconds
+Test Suite 'All tests' passed at 2026-12-18 01:08:11.137.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 127.110 (127.123) seconds
+2026-12-18 01:08:11.196 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:08:11.196 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:08:11.214 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:08:11.214 xcodebuild[99586:21376808] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-18 01:09:06.676 xcodebuild[99586:21376808] [MT] IDETestOperationsObserverDebug: 187.533 elapsed -- Testing started completed.
+2026-12-18 01:09:06.676 xcodebuild[99586:21376808] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-18 01:09:06.676 xcodebuild[99586:21376808] [MT] IDETestOperationsObserverDebug: 187.533 sec, +187.533 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/bioc/rea-factory-workflow/projects/Reference_Translator_litao/DerivedData/Logs/Test/Test-Reference_Translator_litao-2026.12.18_01-05-59-+0800.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -63,11 +63,30 @@ targets:
           - "RTConversationIntent"
           - "RTHistoryIntent"
 
+  Reference_Translator_litaoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+      - path: Configuration
+        buildPhase: resources
+    dependencies:
+      - target: Reference_Translator_litao
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.random.applications.unique.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Reference_Translator_litao.app/Reference_Translator_litao"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+
   Reference_Translator_litaoUITests:
     type: bundle.ui-testing
     platform: iOS
     sources:
       - path: UITests
+      - path: Configuration
+        buildPhase: resources
     dependencies:
       - target: Reference_Translator_litao
     settings:
@@ -82,10 +101,13 @@ schemes:
     build:
       targets:
         Reference_Translator_litao: all
+        Reference_Translator_litaoTests: [test]
         Reference_Translator_litaoUITests: [test]
     run:
       config: Debug
+      storeKitConfiguration: Configuration/Products.storekit
     test:
       config: Debug
       targets:
+        - Reference_Translator_litaoTests
         - Reference_Translator_litaoUITests

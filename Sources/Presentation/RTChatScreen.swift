@@ -3,6 +3,7 @@
 import SwiftUI
 import UIKit
 import OSLog
+import PhotosUI
 
 private let rtChatLogger = Logger(subsystem: "com.random.applications.unique", category: "chat")
 
@@ -24,6 +25,25 @@ struct RTChatMessage: Identifiable, Equatable {
     var rtStatus: RTStatus = .rtComplete
     var rtFeedback: Int = 0
     var rtCollapsed = false
+    var rtImageURLs: [URL] = []
+}
+
+struct RTChatAttachment: Identifiable {
+    enum RTState: Equatable {
+        case rtPreparing
+        case rtUploading
+        case rtUploaded(URL)
+        case rtFailed(String)
+    }
+    let id = UUID()
+    var rtData: Data
+    var rtPreview: UIImage
+    var rtState: RTState
+}
+
+struct RTImagePreview: Identifiable {
+    let id = UUID()
+    let rtURL: URL
 }
 
 struct RTChatScreen: View {
@@ -41,6 +61,10 @@ struct RTChatScreen: View {
     @State private var rtShareItem: RTShareItem?
     @State private var rtStreamTask: Task<Void, Never>?
     @State private var rtSuggestions: [String] = ["帮我翻译一段英文", "解释一个词的意思", "写一封简短的邮件"]
+    @State private var rtAttachments: [RTChatAttachment] = []
+    @State private var rtPhotoItem: PhotosPickerItem?
+    @State private var rtShowCamera = false
+    @State private var rtPreview: RTImagePreview?
     @FocusState private var rtInputFocused: Bool
 
     private let rtFollowUpPool = [
@@ -97,12 +121,37 @@ struct RTChatScreen: View {
         .sheet(item: $rtShareItem) { rtItem in
             RTShareSheet(rtItems: [rtItem.rtText])
         }
+        .sheet(isPresented: $rtShowCamera) {
+            RTChatCameraPicker(rtOnImage: { rtImage in
+                if let rtData = rtImage.jpegData(compressionQuality: 0.9) {
+                    rtAddAttachment(rtData)
+                }
+            })
+            .ignoresSafeArea()
+        }
+        .fullScreenCover(item: $rtPreview) { rtItem in
+            RTImagePreviewView(rtURL: rtItem.rtURL)
+        }
+        .onChange(of: rtPhotoItem) { rtItem in
+            guard let rtItem else { return }
+            Task {
+                if let rtData = try? await rtItem.loadTransferable(type: Data.self) {
+                    await MainActor.run { rtAddAttachment(rtData) }
+                }
+                await MainActor.run { rtPhotoItem = nil }
+            }
+        }
         .onDisappear {
             rtStreamTask?.cancel()
         }
         .task {
             rtLimitReached = !rtEnvironment.rtIsPremium && rtEnvironment.rtPreferences.rtChatCount() >= 5
             await rtLoadSuggestions()
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-RTVerifyChatImage") {
+                rtSeedVerificationImage(rtAutoSend: ProcessInfo.processInfo.arguments.contains("-RTVerifyChatImageSend"))
+            }
+            #endif
         }
     }
 
@@ -166,6 +215,9 @@ struct RTChatScreen: View {
                             },
                             rtOnToggleCollapse: {
                                 rtToggleCollapse(rtMessage)
+                            },
+                            rtOnPreviewImage: { rtURL in
+                                rtPreview = RTImagePreview(rtURL: rtURL)
                             }
                         )
                         .id(rtMessage.id)
@@ -254,6 +306,16 @@ struct RTChatScreen: View {
 
     private var rtInputArea: some View {
         VStack(spacing: 8) {
+            if !rtAttachments.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(rtAttachments) { rtAttachment in
+                            rtAttachmentCell(rtAttachment)
+                        }
+                    }
+                    .padding(.horizontal, 16)
+                }
+            }
             if rtMessages.isEmpty, rtEnvironment.rtPreferences.rtPreferences.rtShouldShowSuggestions {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
@@ -291,6 +353,26 @@ struct RTChatScreen: View {
             }
             HStack(alignment: .bottom, spacing: 10) {
                 HStack(alignment: .bottom, spacing: 8) {
+                    PhotosPicker(selection: $rtPhotoItem, matching: .images) {
+                        Image(systemName: "photo")
+                            .font(.system(size: 16, weight: .medium))
+                            .foregroundStyle(rtTheme.rtSecondaryText)
+                            .frame(width: 28, height: 30)
+                    }
+                    .accessibilityLabel("选择图片")
+                    Button {
+                        if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                            rtShowCamera = true
+                        } else {
+                            rtEnvironment.rtShowToast("当前设备没有可用相机")
+                        }
+                    } label: {
+                        Image(systemName: "camera")
+                            .font(.system(size: 16, weight: .medium))
+                            .foregroundStyle(rtTheme.rtSecondaryText)
+                            .frame(width: 28, height: 30)
+                    }
+                    .accessibilityLabel("拍照")
                     TextField("输入消息…", text: $rtInput, axis: .vertical)
                         .accessibilityIdentifier("chat.input")
                         .lineLimit(1...5)
@@ -327,7 +409,7 @@ struct RTChatScreen: View {
                         .frame(width: 44, height: 44)
                         .background(Circle().fill(rtTheme.rtColor(.rtAction).opacity(rtInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.36 : 1)))
                 }
-                .disabled(rtInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || rtIsSending)
+                .disabled((rtInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && rtAttachments.isEmpty) || rtIsSending)
                 .accessibilityLabel("发送")
                 .accessibilityIdentifier("chat.send")
             }
@@ -341,10 +423,19 @@ struct RTChatScreen: View {
 
     private func rtSend() {
         let rtText = rtInput.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !rtText.isEmpty, !rtIsSending else { return }
+        let rtHasImages = !rtAttachments.isEmpty
+        guard !rtText.isEmpty || rtHasImages, !rtIsSending else { return }
         guard !rtLimitReached else {
             rtEnvironment.rtPresentPaywall()
             return
+        }
+        if rtAttachments.contains(where: { if case .rtPreparing = $0.rtState { return true }; if case .rtUploading = $0.rtState { return true }; if case .rtFailed = $0.rtState { return true }; return false }) {
+            rtEnvironment.rtShowToast("请等待图片上传完成，或重试失败的图片")
+            return
+        }
+        let rtUploadedURLs = rtAttachments.compactMap { rtAttachment -> URL? in
+            if case .rtUploaded(let rtURL) = rtAttachment.rtState { return rtURL }
+            return nil
         }
         if !rtEnvironment.rtIsPremium {
             let rtAllowed = rtEnvironment.rtPreferences.rtConsumeChatAllowance(rtLimit: 5)
@@ -357,14 +448,21 @@ struct RTChatScreen: View {
         rtInput = ""
         rtInputFocused = false
         rtFollowUps = []
-        rtMessages.append(RTChatMessage(rtRole: .rtUser, rtContent: rtText))
+        var rtUserMessage = RTChatMessage(rtRole: .rtUser, rtContent: rtText)
+        rtUserMessage.rtImageURLs = rtUploadedURLs
+        rtMessages.append(rtUserMessage)
+        rtAttachments.removeAll()
         let rtAssistantID = UUID()
         rtMessages.append(RTChatMessage(id: rtAssistantID, rtRole: .rtAssistant, rtContent: "", rtStatus: .rtStreaming))
         rtIsSending = true
         rtFailedRequest = nil
         let rtHistory = rtMessages
             .filter { $0.rtStatus != .rtFailed("") && ($0.rtRole == .rtUser || ($0.rtRole == .rtAssistant && !$0.rtContent.isEmpty)) }
-            .map { RTAIChatMessage(rtRole: $0.rtRole == .rtUser ? .rtUser : .rtAssistant, rtContent: $0.rtContent) }
+            .map { RTAIChatMessage(
+                rtRole: $0.rtRole == .rtUser ? .rtUser : .rtAssistant,
+                rtContent: $0.rtContent,
+                rtImageURLs: $0.rtImageURLs.map(\.absoluteString)
+            ) }
         rtStreamTask?.cancel()
         rtStreamTask = Task {
             var rtContentBuffer = ""
@@ -476,6 +574,144 @@ struct RTChatScreen: View {
         rtIsSending = false
     }
 
+    #if DEBUG
+    private func rtSeedVerificationImage(rtAutoSend: Bool) {
+        let rtSize = CGSize(width: 640, height: 420)
+        let rtFormat = UIGraphicsImageRendererFormat()
+        rtFormat.scale = 1
+        let rtRenderer = UIGraphicsImageRenderer(size: rtSize, format: rtFormat)
+        let rtImage = rtRenderer.image { rtContext in
+            UIColor.white.setFill()
+            rtContext.fill(CGRect(origin: .zero, size: rtSize))
+            UIColor.systemBlue.setFill()
+            rtContext.fill(CGRect(x: 24, y: 24, width: rtSize.width - 48, height: 84))
+            let rtText = "HELLO TRANSLATION" as NSString
+            rtText.draw(in: CGRect(x: 40, y: 44, width: rtSize.width - 80, height: 50), withAttributes: [
+                .font: UIFont.systemFont(ofSize: 34, weight: .bold),
+                .foregroundColor: UIColor.white
+            ])
+            let rtSub = "A green apple on a wooden table" as NSString
+            rtSub.draw(in: CGRect(x: 40, y: 150, width: rtSize.width - 80, height: 80), withAttributes: [
+                .font: UIFont.systemFont(ofSize: 28, weight: .semibold),
+                .foregroundColor: UIColor.black
+            ])
+        }
+        guard let rtData = rtImage.jpegData(compressionQuality: 0.9) else { return }
+        rtAddAttachment(rtData)
+        guard rtAutoSend else { return }
+        Task {
+            for _ in 0..<40 {
+                try? await Task.sleep(nanoseconds: 500_000_000)
+                let rtReady = await MainActor.run { () -> Bool in
+                    rtAttachments.contains { if case .rtUploaded = $0.rtState { return true }; return false }
+                }
+                if rtReady {
+                    await MainActor.run {
+                        rtInput = "请描述这张图片的内容"
+                        rtSend()
+                    }
+                    return
+                }
+            }
+        }
+    }
+    #endif
+
+    @ViewBuilder
+    private func rtAttachmentCell(_ rtAttachment: RTChatAttachment) -> some View {
+        ZStack(alignment: .topTrailing) {
+            Image(uiImage: rtAttachment.rtPreview)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 64, height: 64)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            switch rtAttachment.rtState {
+            case .rtPreparing, .rtUploading:
+                Color.black.opacity(0.36)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                VStack(spacing: 3) {
+                    ProgressView().tint(.white)
+                    Text(rtAttachment.rtState == .rtPreparing ? "准备中" : "上传中")
+                        .font(.system(size: 8, weight: .medium))
+                        .foregroundStyle(.white)
+                }
+            case .rtFailed:
+                VStack(spacing: 2) {
+                    Image(systemName: "exclamationmark.circle.fill")
+                    Text("重试").font(.system(size: 9, weight: .semibold))
+                }
+                .foregroundStyle(.white)
+                .frame(width: 64, height: 64)
+                .background(Color.black.opacity(0.52))
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .onTapGesture { rtStartUpload(rtAttachment.id) }
+            case .rtUploaded:
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.system(size: 13))
+                    .foregroundStyle(.white)
+                    .padding(4)
+            }
+            Button {
+                rtAttachments.removeAll { $0.id == rtAttachment.id }
+            } label: {
+                Image(systemName: "xmark.circle.fill")
+                    .font(.system(size: 16))
+                    .foregroundStyle(.white, .black.opacity(0.6))
+            }
+            .offset(x: 6, y: -6)
+            .accessibilityLabel("移除图片")
+        }
+        .frame(width: 66, height: 66)
+    }
+
+    private func rtAddAttachment(_ rtData: Data) {
+        guard let rtPreview = UIImage(data: rtData) else {
+            rtEnvironment.rtShowToast("无法读取所选图片")
+            return
+        }
+        let rtAttachment = RTChatAttachment(rtData: rtData, rtPreview: rtPreview, rtState: .rtPreparing)
+        rtAttachments.append(rtAttachment)
+        let rtID = rtAttachment.id
+        Task {
+            let rtPrepared = await Task.detached(priority: .userInitiated) {
+                RTImageCompression.rtPrepareForChat(rtData)
+            }.value
+            await MainActor.run {
+                guard let rtIndex = rtAttachments.firstIndex(where: { $0.id == rtID }) else { return }
+                guard let rtPrepared, let rtCompressedPreview = UIImage(data: rtPrepared) else {
+                    rtAttachments[rtIndex].rtState = .rtFailed("图片尺寸或大小不符合上传要求")
+                    rtEnvironment.rtShowToast("图片尺寸或大小不符合上传要求")
+                    return
+                }
+                rtAttachments[rtIndex].rtData = rtPrepared
+                rtAttachments[rtIndex].rtPreview = rtCompressedPreview
+                rtAttachments[rtIndex].rtState = .rtUploading
+                rtStartUpload(rtID)
+            }
+        }
+    }
+
+    private func rtStartUpload(_ rtID: UUID) {
+        guard let rtIndex = rtAttachments.firstIndex(where: { $0.id == rtID }) else { return }
+        let rtData = rtAttachments[rtIndex].rtData
+        rtAttachments[rtIndex].rtState = .rtUploading
+        Task {
+            do {
+                let rtURL = try await RTOSSImageService.rtShared.rtUploadImage(rtData)
+                await MainActor.run {
+                    guard let rtCurrent = rtAttachments.firstIndex(where: { $0.id == rtID }) else { return }
+                    rtAttachments[rtCurrent].rtState = .rtUploaded(rtURL)
+                }
+            } catch {
+                await MainActor.run {
+                    guard let rtCurrent = rtAttachments.firstIndex(where: { $0.id == rtID }) else { return }
+                    rtAttachments[rtCurrent].rtState = .rtFailed(error.localizedDescription)
+                    rtEnvironment.rtShowToast("图片上传失败，点击缩略图重试")
+                }
+            }
+        }
+    }
+
     private func rtLoadSuggestions() async {
         guard rtEnvironment.rtPreferences.rtPreferences.rtAI.rtAITranslations else { return }
         if let rtGenerated = try? await rtEnvironment.rtAI.rtSuggestions(
@@ -500,6 +736,7 @@ private struct RTChatBubble: View {
     let rtOnDislike: () -> Void
     let rtOnRetry: () -> Void
     let rtOnToggleCollapse: () -> Void
+    let rtOnPreviewImage: (URL) -> Void
 
     private var rtLines: Int {
         rtMessage.rtContent.components(separatedBy: .newlines).count
@@ -580,6 +817,27 @@ private struct RTChatBubble: View {
                             .foregroundStyle(rtTheme.rtPrimaryText)
                             .lineSpacing(3)
                             .fixedSize(horizontal: false, vertical: true)
+                        if !rtMessage.rtImageURLs.isEmpty {
+                            HStack(spacing: 6) {
+                                ForEach(rtMessage.rtImageURLs.prefix(2), id: \.absoluteString) { rtURL in
+                                    Button {
+                                        rtOnPreviewImage(rtURL)
+                                    } label: {
+                                        AsyncImage(url: rtURL) { rtPhase in
+                                            if let rtImage = rtPhase.image {
+                                                rtImage.resizable().scaledToFill()
+                                            } else {
+                                                Color.black.opacity(0.12)
+                                                    .overlay(ProgressView().scaleEffect(0.7))
+                                            }
+                                        }
+                                        .frame(width: 116, height: 116)
+                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            }
+                        }
                         if rtLines > 6, rtMessage.rtContent.count > 300 {
                             Button(rtMessage.rtCollapsed ? "展开全文" : "收起") {
                                 rtOnToggleCollapse()
@@ -655,3 +913,87 @@ private struct RTChatMarkdownText: View {
     }
 }
 
+
+struct RTChatCameraPicker: UIViewControllerRepresentable {
+    @Environment(\.dismiss) private var rtDismiss
+    let rtOnImage: (UIImage) -> Void
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(rtOnImage: rtOnImage, rtDismiss: { rtDismiss() })
+    }
+
+    func makeUIViewController(context: Context) -> UIImagePickerController {
+        let rtPicker = UIImagePickerController()
+        rtPicker.sourceType = .camera
+        rtPicker.delegate = context.coordinator
+        return rtPicker
+    }
+
+    func updateUIViewController(_ uiViewController: UIImagePickerController, context: Context) {}
+
+    final class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+        let rtOnImage: (UIImage) -> Void
+        let rtDismiss: () -> Void
+
+        init(rtOnImage: @escaping (UIImage) -> Void, rtDismiss: @escaping () -> Void) {
+            self.rtOnImage = rtOnImage
+            self.rtDismiss = rtDismiss
+        }
+
+        func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
+            if let rtImage = info[.originalImage] as? UIImage {
+                rtOnImage(rtImage)
+            }
+            rtDismiss()
+        }
+
+        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+            rtDismiss()
+        }
+    }
+}
+
+struct RTImagePreviewView: View {
+    @Environment(\.dismiss) private var rtDismiss
+    let rtURL: URL
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            AsyncImage(url: rtURL) { rtPhase in
+                if let rtImage = rtPhase.image {
+                    rtImage
+                        .resizable()
+                        .scaledToFit()
+                } else if rtPhase.error != nil {
+                    VStack(spacing: 8) {
+                        Image(systemName: "photo.badge.exclamationmark")
+                            .font(.system(size: 34))
+                        Text("图片加载失败")
+                    }
+                    .foregroundStyle(.white.opacity(0.7))
+                } else {
+                    ProgressView().tint(.white)
+                }
+            }
+            VStack {
+                HStack {
+                    Spacer()
+                    Button {
+                        rtDismiss()
+                    } label: {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 16, weight: .bold))
+                            .foregroundStyle(.white)
+                            .frame(width: 42, height: 42)
+                            .background(Circle().fill(.black.opacity(0.45)))
+                    }
+                    .accessibilityLabel("关闭图片预览")
+                    .padding(.trailing, 18)
+                    .padding(.top, 12)
+                }
+                Spacer()
+            }
+        }
+    }
+}

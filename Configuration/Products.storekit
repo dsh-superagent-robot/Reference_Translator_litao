@@ -1,0 +1,71 @@
+{
+  "identifier" : "B7C4D9E2",
+  "nonRenewingSubscriptions" : [],
+  "products" : [],
+  "settings" : {
+    "_applicationInternalID" : "6823523482",
+    "_developerTeamID" : "",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 0,
+    "_locale" : "zh_CN",
+    "_storefront" : "CHN",
+    "_storeKitErrors" : []
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "A1F2C3D4",
+      "localizations" : [],
+      "name" : "翻译软件 Pro",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "7.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "C1D2E3F4",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "每周解锁全部高级翻译能力",
+              "displayName" : "周订阅",
+              "locale" : "zh_CN"
+            }
+          ],
+          "productID" : "com.random.applications.unique.week.ridel",
+          "recurringSubscriptionPeriod" : "P1W",
+          "referenceName" : "Weekly Pro",
+          "subscriptionGroupID" : "A1F2C3D4",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : []
+        },
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "39.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "D1E2F3A4",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "每年解锁全部高级翻译能力",
+              "displayName" : "年订阅",
+              "locale" : "zh_CN"
+            }
+          ],
+          "productID" : "com.random.applications.unique.year.ridel",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Yearly Pro",
+          "subscriptionGroupID" : "A1F2C3D4",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : []
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

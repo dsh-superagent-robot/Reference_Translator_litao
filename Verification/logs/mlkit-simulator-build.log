@@ -1,0 +1,26 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -workspace Reference_Translator_litao.xcworkspace -scheme Reference_Translator_litao -configuration Debug -sdk iphonesimulator -destination id=C77C9031-1D55-4C92-83DF-0300CFC22F42 -derivedDataPath ./DerivedData build
+
+Build settings from command line:
+    SDKROOT = iphonesimulator27.1
+
+2026-12-18 01:05:08.681 xcodebuild[98276:21371063] Writing error result bundle to /var/folders/9b/_yq6jnm56hz24g0b68h_b7s40000gn/T/ResultBundle_2026-18-12_01-05-0008.xcresult
+xcodebuild: error: Unable to find a destination matching the provided destination specifier:
+		{ id:C77C9031-1D55-4C92-83DF-0300CFC22F42 }
+
+	Destinations compatible with the "Reference_Translator_litao" scheme:
+		{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:00008152-0004081C11200036, name:My Mac }
+		{ platform:iOS, id:dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder, name:Any iOS Device }
+		{ platform:iOS Simulator, id:dvtdevice-DVTiOSDeviceSimulatorPlaceholder-iphonesimulator:placeholder, name:Any iOS Simulator Device }
+
+	Destinations incompatible with the "Reference_Translator_litao" scheme:
+		{ platform:macOS, arch:arm64e.x1, id:00008152-0004081C11200036, name:My Mac, error:My Mac’s macOS platform doesn’t match Reference_Translator_litao.app’s supported platforms. You can change Reference_Translator_litao.app’s Base SDK or Supported Platforms to support My Mac. }
+		{ platform:iOS Simulator, arch:arm64, id:19CDC0F3-2CBB-46D0-AE4C-ECDB4CBAC5BE, OS:18.2, name:TLI-AISSE-Verification, error:TLI-AISSE-Verification doesn’t support any of Reference_Translator_litao.app’s architectures. Please ensure that the Architectures build setting for Reference_Translator_litao.app is compatible with at least one of the architectures supported by TLI-AISSE-Verification. }
+		{ platform:iOS Simulator, arch:arm64, id:48685AD7-DEF7-4DDD-9D97-DE0BBE399FC4, OS:18.2, name:iPad Air 11-inch (M2), error:iPad Air 11-inch (M2) doesn’t support any of Reference_Translator_litao.app’s architectures. Please ensure that the Architectures build setting for Reference_Translator_litao.app is compatible with at least one of the architectures supported by iPad Air 11-inch (M2). }
+		{ platform:iOS Simulator, arch:arm64, id:A6AF0AA5-8324-4523-91C5-372F7862F669, OS:18.2, name:iPad mini (A17 Pro), error:iPad mini (A17 Pro) doesn’t support any of Reference_Translator_litao.app’s architectures. Please ensure that the Architectures build setting for Reference_Translator_litao.app is compatible with at least one of the architectures supported by iPad mini (A17 Pro). }
+		{ platform:iOS Simulator, arch:arm64, id:58111017-8B93-44F6-80AA-14648829C5D0, OS:18.2, name:iPhone 15 Pro, error:iPhone 15 Pro doesn’t support any of Reference_Translator_litao.app’s architectures. Please ensure that the Architectures build setting for Reference_Translator_litao.app is compatible with at least one of the architectures supported by iPhone 15 Pro. }
+		{ platform:iOS Simulator, arch:arm64, id:179EDFC0-DC7B-45C1-BCD1-00E3157E7A34, OS:18.0, name:iPhone 16, error:iPhone 16 doesn’t support any of Reference_Translator_litao.app’s architectures. Please ensure that the Architectures build setting for Reference_Translator_litao.app is compatible with at least one of the architectures supported by iPhone 16. }
+		{ platform:iOS Simulator, arch:arm64, id:C77C9031-1D55-4C92-83DF-0300CFC22F42, OS:18.2, name:iPhone 16 Pro, error:iPhone 16 Pro doesn’t support any of Reference_Translator_litao.app’s architectures. Please ensure that the Architectures build setting for Reference_Translator_litao.app is compatible with at least one of the architectures supported by iPhone 16 Pro. }
+		{ platform:iOS Simulator, arch:arm64, id:D9CE1FD2-6E6E-4076-9EA0-FF28D054AC71, OS:27.0, name:iPhone 17 Pro, error:iPhone 17 Pro’s iOS Simulator platform doesn’t match Reference_Translator_litao.app’s supported platforms. You can change Reference_Translator_litao.app’s Base SDK or Supported Platforms to support iPhone 17 Pro. }
+		{ platform:iOS Simulator, arch:arm64, id:4860FB16-FDDF-454B-8236-459A4AD8B21A, OS:27.0, name:iPhone 18 Pro Max, error:iPhone 18 Pro Max’s iOS Simulator platform doesn’t match Reference_Translator_litao.app’s supported platforms. You can change Reference_Translator_litao.app’s Base SDK or Supported Platforms to support iPhone 18 Pro Max. }
+		{ platform:iOS Simulator, arch:arm64, id:BDA2E40A-F703-4A4C-9ADD-CCFD3A65213D, OS:27.1, name:iPhone Duo, error:iPhone Duo’s iOS Simulator platform doesn’t match Reference_Translator_litao.app’s supported platforms. You can change Reference_Translator_litao.app’s Base SDK or Supported Platforms to support iPhone Duo. }

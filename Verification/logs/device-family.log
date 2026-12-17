@@ -9,3 +9,8 @@ Main bundle: com.random.applications.unique
 UIDeviceFamily: [1]
 Embedded App Extensions: none
 Embedded MLKit frameworks present: yes
+
+Final device build (MLKit + OSS): DerivedData/Build/Products/Release-iphoneos/Reference_Translator_litao.app
+UIDeviceFamily: [1]
+Embedded App Extensions: none
+Pod dependencies linked: GoogleMLKit/Translate 8.0.0, AliyunOSSiOS 2.10.22, CryptoSwift 1.8.4

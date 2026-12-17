@@ -29,6 +29,20 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "9C7290401C3C8E9387FE74F1"
+               BuildableName = "Reference_Translator_litaoTests.xctest"
+               BlueprintName = "Reference_Translator_litaoTests"
+               ReferencedContainer = "container:Reference_Translator_litao.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "E8AAC51D6B597057DEF3F11A"
                BuildableName = "Reference_Translator_litaoUITests.xctest"
                BlueprintName = "Reference_Translator_litaoUITests"
@@ -53,6 +67,17 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "9C7290401C3C8E9387FE74F1"
+               BuildableName = "Reference_Translator_litaoTests.xctest"
+               BlueprintName = "Reference_Translator_litaoTests"
+               ReferencedContainer = "container:Reference_Translator_litao.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
          <TestableReference
             skipped = "NO"
             parallelizable = "NO">
@@ -90,6 +115,9 @@
       </BuildableProductRunnable>
       <CommandLineArguments>
       </CommandLineArguments>
+      <StoreKitConfigurationFileReference
+         identifier = "../../Configuration/Products.storekit">
+      </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"
