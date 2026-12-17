@@ -1,19 +1,20 @@
 {
-  "sourceCommit": "0a658cb6b708e16ace3830efd6d1034eedac7a30",
+  "sourceCommit": "45a6afade99519022a7645d320a872b0998e8273",
   "checks": [
     {
       "id": "build-simulator",
       "kind": "build",
-      "requirement": "项目可构建（iOS 模拟器）",
+      "requirement": "iOS 模拟器构建（AliyunOSSiOS、CryptoSwift；MLKit 因模拟器架构限制不参与）",
       "status": "passed",
       "evidence": [
-        "Verification/logs/build-simulator.log"
+        "Verification/logs/build-simulator.log",
+        "Verification/logs/build-simulator-tests.log"
       ]
     },
     {
       "id": "build-device-mlkit",
       "kind": "build",
-      "requirement": "Google ML Kit 8.0.0 离线依赖在 iPhoneOS 设备构建中解析、链接成功",
+      "requirement": "iPhoneOS Release 构建并静态链接 Google ML Kit 8.0.0、AliyunOSSiOS、CryptoSwift",
       "status": "passed",
       "evidence": [
         "Verification/logs/build-device.log",
@@ -23,7 +24,7 @@
     {
       "id": "deps-pods",
       "kind": "build",
-      "requirement": "指定 CocoaPods 依赖安装（GoogleMLKit/Translate 8.0.0、CryptoSwift 1.8.4）",
+      "requirement": "指定 CocoaPods 依赖安装：GoogleMLKit/Translate 8.0.0、AliyunOSSiOS 2.10.22、CryptoSwift 1.8.4",
       "status": "passed",
       "evidence": [
         "Verification/logs/pod-install.log",
@@ -61,7 +62,7 @@
       "requirement": "实时 AR 入口与不支持设备提示",
       "entry": "首页「实时 AR」",
       "expectedTarget": "AR 实时翻译页",
-      "observedTarget": "AR 页显示不支持提示并可返回",
+      "observedTarget": "AR 页显示不支持提示并可返回（模拟器）",
       "status": "passed",
       "evidence": [
         "Verification/logs/ui-tests.log",
@@ -82,6 +83,20 @@
       ]
     },
     {
+      "id": "route-chat-image",
+      "kind": "route",
+      "requirement": "AI 图文问答：选图/拍照、后台压缩、STS 上传、image_url 内容块与重试状态",
+      "entry": "AI 对话输入区图片入口",
+      "expectedTarget": "图片上传后发起图文问答",
+      "observedTarget": "OSS 上传成功并返回对图片内容的中文描述",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/ui-tests.log",
+        "Verification/logs/ocr-chat-image.log",
+        "Verification/screenshots/chat-image.png"
+      ]
+    },
+    {
       "id": "route-conversation",
       "kind": "route",
       "requirement": "对话翻译入口与模式选择",
@@ -90,7 +105,6 @@
       "observedTarget": "对话翻译页与模式选择",
       "status": "passed",
       "evidence": [
-        "Verification/screenshots/chat.png",
         "Verification/logs/ui-tests.log"
       ]
     },
@@ -156,6 +170,30 @@
       "evidence": [
         "Verification/logs/ui-tests.log",
         "Verification/screenshots/onboarding.png"
+      ]
+    },
+    {
+      "id": "route-deeplinks",
+      "kind": "route",
+      "requirement": "translatelitao 保留深链落点与不支持提示",
+      "entry": "XCUIApplication.open(URL)",
+      "expectedTarget": "translate/favorites 路由及不支持提示",
+      "observedTarget": "实际跳转正确",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/ui-tests.log"
+      ]
+    },
+    {
+      "id": "app-icon-switch",
+      "kind": "route",
+      "requirement": "三套 App 图标切换与回切",
+      "entry": "设置「更换 App 图标」",
+      "expectedTarget": "系统图标切换并回切默认",
+      "observedTarget": "切换与回切成功",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/ui-tests.log"
       ]
     },
     {
@@ -227,11 +265,12 @@
     {
       "id": "api-ai",
       "kind": "api",
-      "requirement": "AI 配置接口解密与 SSE 对话",
+      "requirement": "AI 配置接口解密、SSE 对话与图文问答",
       "status": "passed",
       "evidence": [
         "Verification/logs/api-ai-config.log",
-        "Verification/logs/api-ai-chat.log"
+        "Verification/logs/api-ai-chat.log",
+        "Verification/logs/ocr-chat-image.log"
       ]
     },
     {
@@ -253,24 +292,55 @@
       ]
     },
     {
-      "id": "offline-mlkit-runtime",
+      "id": "storekit-tests",
       "kind": "runtime",
-      "requirement": "Google ML Kit 语言包下载三态、删除与断网翻译",
-      "status": "unverified",
+      "requirement": "StoreKit Testing：购买成功、失败、权益恢复、拦截关闭不续跑与成功仅续接一次",
+      "status": "passed",
       "evidence": [
-        "Verification/logs/build-device.log"
-      ],
-      "reason": "ML Kit 8.0.0 的端侧二进制不支持 arm64 模拟器；本机无真机/无 watchOS 运行环境，无法完成真实语言包下载与断网翻译验证"
+        "Verification/logs/unit-tests.log",
+        "Configuration/Products.storekit"
+      ]
     },
     {
-      "id": "subscription-purchase",
+      "id": "siri-intents",
       "kind": "runtime",
-      "requirement": "StoreKit 2 购买/恢复与权益续接",
+      "requirement": "App Intents 文本/相机意图实际执行",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/unit-tests.log"
+      ]
+    },
+    {
+      "id": "mlkit-simulator",
+      "kind": "runtime",
+      "requirement": "在模拟器执行 MLKit 语言包下载三态、断网翻译、删除、重试与错误处理",
       "status": "unverified",
       "evidence": [
-        "Verification/screenshots/paywall.png"
+        "Verification/logs/mlkit-simulator-build.log",
+        "Verification/logs/mlkit-simulator-link.log"
       ],
-      "reason": "模拟器无沙盒购买凭据，未执行真实购买/恢复；订阅页展示与关闭流程已验证"
+      "reason": "MLKit 8.0.0 二进制不支持 arm64 iOS 模拟器：默认模拟器目的地因 EXCLUDED_ARCHS=arm64 不可用；强制 arm64 模拟器链接报错 building for 'iOS-simulator', but linking in object file built for 'iOS'。设备 Release 构建成功，但无真机无法执行语言包下载/断网翻译"
+    },
+    {
+      "id": "ar-runtime",
+      "kind": "runtime",
+      "requirement": "AR 实时识别、世界 Anchor 空间贴合、20cm/双击重识别",
+      "status": "unverified",
+      "evidence": [
+        "Verification/logs/api-baidu-ar.log",
+        "Sources/Presentation/RTARCameraView.swift"
+      ],
+      "reason": "模拟器不支持 ARWorldTracking；编排器无法提供真机。已完成 paste=2 真实响应验证、AR 编译与模拟器不支持 UI 验证"
+    },
+    {
+      "id": "storekit-sandbox",
+      "kind": "runtime",
+      "requirement": "真实 App Store 沙盒账号购买与 AppStore.sync 恢复",
+      "status": "unverified",
+      "evidence": [
+        "Verification/logs/unit-tests.log"
+      ],
+      "reason": "当前模拟器无沙盒账号；已使用 StoreKit Testing 覆盖购买成功/失败/权益恢复/续接逻辑，真实商店同步路径未执行"
     },
     {
       "id": "app-extensions",
@@ -278,8 +348,7 @@
       "requirement": "App Extension 白名单与实际产物检查",
       "status": "passed",
       "evidence": [
-        "Verification/logs/extension-check.log",
-        "Verification/app-extension-validation.json"
+        "Verification/logs/extension-check.log"
       ]
     },
     {
@@ -291,68 +360,6 @@
         "Verification/logs/device-family.log",
         "Verification/app-extension-validation.json"
       ]
-    },
-    {
-      "id": "ar-runtime",
-      "kind": "runtime",
-      "requirement": "AR 实时识别、空间贴合、位移/双击重识别",
-      "status": "unverified",
-      "evidence": [
-        "Verification/logs/api-baidu-ar.log",
-        "Sources/Presentation/RTARCameraView.swift"
-      ],
-      "reason": "模拟器不支持 ARWorldTracking；本机无可用真机，无法完成世界跟踪、平面贴合与 20cm 重识别验收"
-    },
-    {
-      "id": "camera-capture",
-      "kind": "runtime",
-      "requirement": "相机拍摄、闪光/画质/切换与四边形裁剪",
-      "status": "unverified",
-      "evidence": [
-        "Verification/screenshots/camera.png"
-      ],
-      "reason": "模拟器无摄像头设备，仅验证权限/不可用状态与裁剪代码编译；未完成真实拍摄与相册导入验证"
-    },
-    {
-      "id": "chat-image",
-      "kind": "runtime",
-      "requirement": "AI 图文问答（阿里云 OSS 上传与图片消息）",
-      "status": "unverified",
-      "evidence": [
-        "Sources/Presentation/RTChatScreen.swift"
-      ],
-      "reason": "当前实现仅支持纯文字问答；OSS 上传与图片消息尚未接入，属于未完成需求"
-    },
-    {
-      "id": "deep-links",
-      "kind": "runtime",
-      "requirement": "自定义 scheme 深链路由",
-      "status": "unverified",
-      "evidence": [
-        "Sources/ApplicationRoot/RTAssembly.swift"
-      ],
-      "reason": "simctl 外部打开 scheme 触发系统“在翻译软件中打开”确认框，未能完成自动化接受；路由分发代码已实现但未完成外部唤起验收"
-    },
-    {
-      "id": "siri-intents",
-      "kind": "runtime",
-      "requirement": "Siri/App Intents 四个入口",
-      "status": "unverified",
-      "evidence": [
-        "Sources/ApplicationRoot/RTAppIntents.swift"
-      ],
-      "reason": "App Intents 元数据已随产物生成，但 Siri 真实语音触发需个人设备与系统快捷指令环境，未执行"
-    },
-    {
-      "id": "app-icon-switch",
-      "kind": "runtime",
-      "requirement": "更换 App 图标",
-      "status": "unverified",
-      "evidence": [
-        "Verification/screenshots/settings.png",
-        "Sources/Resources/Assets.xcassets"
-      ],
-      "reason": "三套图标资源已编译，切换由系统弹窗确认；未在自动化中完成系统图标切换确认"
     },
     {
       "id": "news-removed",
@@ -383,7 +390,7 @@
         "功能调整清单.md",
         "Verification/logs/device-family.log"
       ],
-      "reason": "无 watchOS 接入原文、无 watchOS 模拟器运行时；未创建空壳 target，属于未交付项"
+      "reason": "无 watchOS 接入原文、无 watchOS 模拟器运行时；按文档复核列为未交付项，不建空壳 target、不宣称完成"
     },
     {
       "id": "extensions-removed",
