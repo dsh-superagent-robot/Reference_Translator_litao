@@ -75,13 +75,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		039A40D79ADB1DB355651EB9 /* Products.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Products.storekit; sourceTree = "<group>"; };
+		039A40D79ADB1DB355651EB9 /* Products.storekit */ = {isa = PBXFileReference; path = Products.storekit; sourceTree = "<group>"; };
 		06E562B683C617A6A8D2AE84 /* RTChatScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTChatScreen.swift; sourceTree = "<group>"; };
 		0B3711603573A5CFFF669C60 /* RTDiskEnvelope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTDiskEnvelope.swift; sourceTree = "<group>"; };
 		0BD07A8B45B8198FE6EEAE97 /* RTRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTRepository.swift; sourceTree = "<group>"; };
 		0D374DA0F4D24B2742881E80 /* RTFeatureMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTFeatureMessage.swift; sourceTree = "<group>"; };
 		0FB65377B9792BE7DF8BE05F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
-		15E613272D82F95A2113D5DF /* Reference_Translator_litaoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Reference_Translator_litaoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		15E613272D82F95A2113D5DF /* Reference_Translator_litaoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = Reference_Translator_litaoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		19788FB780721DC045621846 /* RTUpdateResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTUpdateResult.swift; sourceTree = "<group>"; };
 		25CB6D170ECE6342B2D1CA1C /* RTOnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTOnboardingView.swift; sourceTree = "<group>"; };
 		286B9E5C63C6698AEEB1AC8E /* RTAIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTAIClient.swift; sourceTree = "<group>"; };
@@ -109,7 +109,7 @@
 		804ACFFA6AC0928F3194F28C /* RTNetworkSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTNetworkSupport.swift; sourceTree = "<group>"; };
 		85BDF723B92FCEE46A921D43 /* RTARImageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTARImageService.swift; sourceTree = "<group>"; };
 		88075FD2E0774FBA1336BC5C /* Reference_Translator_litaoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = Reference_Translator_litaoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		8924C885ED39BA5F9DA5DC95 /* Reference_Translator_litao.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Reference_Translator_litao.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8924C885ED39BA5F9DA5DC95 /* Reference_Translator_litao.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Reference_Translator_litao.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8B4604DA6A9FDDF745666AD9 /* RTRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTRecord.swift; sourceTree = "<group>"; };
 		92E6A3EBF0A2D32DC1830ECB /* RTLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTLanguage.swift; sourceTree = "<group>"; };
 		A2170CBB07D387A820B869A2 /* RTPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RTPreferences.swift; sourceTree = "<group>"; };
@@ -264,6 +264,7 @@
 				D816A5CC06BD91B0C20FC2C3 /* Pods-Reference_Translator_litaoTests.debug.xcconfig */,
 				E35C87B66020131D0CF3279D /* Pods-Reference_Translator_litaoTests.release.xcconfig */,
 			);
+			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
@@ -478,13 +479,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Reference_Translator_litao/Pods-Reference_Translator_litao-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Reference_Translator_litao/Pods-Reference_Translator_litao-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -521,13 +518,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Reference_Translator_litao/Pods-Reference_Translator_litao-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Reference_Translator_litao/Pods-Reference_Translator_litao-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -664,14 +657,12 @@
 				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-AlternateBlue AppIcon-AlternateSunset";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = 87LBBKNAGS;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.LockScreenTest.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -843,14 +834,12 @@
 				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-AlternateBlue AppIcon-AlternateSunset";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = 87LBBKNAGS;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.LockScreenTest.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
