@@ -45,6 +45,20 @@ actor RTOSSImageService {
     private var rtCachedConfiguration: (RTOSSConfiguration, Date)?
 
     func rtUploadImage(_ rtData: Data) async throws -> URL {
+        var rtLastError: Error = RTOSSImageError.rtUnavailable
+        for _ in 0..<2 {
+            do {
+                return try await rtPerformUpload(rtData)
+            } catch {
+                rtLastError = error
+                rtOSSLogger.error("upload attempt failed: \(String(describing: error), privacy: .public)")
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+            }
+        }
+        throw rtLastError
+    }
+
+    private func rtPerformUpload(_ rtData: Data) async throws -> URL {
         let rtConfiguration = try await rtSTSConfiguration()
         let rtProvider = OSSStsTokenCredentialProvider(
             accessKeyId: rtConfiguration.rtAccessKeyID,
@@ -63,38 +77,45 @@ actor RTOSSImageService {
         rtRequest.contentType = "image/jpeg"
         let rtPutTask = rtClient.putObject(rtRequest)
         let rtPutBox = RTOSSTaskBox(rtTask: rtPutTask)
-        try await Task.detached(priority: .userInitiated) {
-            rtPutBox.rtTask.waitUntilFinished()
-            if let rtError = rtPutBox.rtTask.error {
-                throw RTOSSImageError.rtUploadFailed(rtError.localizedDescription)
-            }
-        }.value
+        try await rtWaitForTask(rtPutBox)
+        if let rtError = rtPutTask.error {
+            throw RTOSSImageError.rtUploadFailed(rtError.localizedDescription)
+        }
         let rtPresignTask = rtClient.presignConstrainURL(
             withBucketName: rtConfiguration.rtBucket,
             withObjectKey: rtObjectKey,
             withExpirationInterval: 3600
         )
         let rtPresignBox = RTOSSTaskBox(rtTask: rtPresignTask)
-        let rtURLString: String? = try await Task.detached(priority: .userInitiated) {
-            rtPresignBox.rtTask.waitUntilFinished()
-            if let rtError = rtPresignBox.rtTask.error {
-                throw RTOSSImageError.rtUploadFailed(rtError.localizedDescription)
-            }
-            if let rtResult = rtPresignBox.rtTask.result as? URL {
-                return rtResult.absoluteString
-            }
-            if let rtResult = rtPresignBox.rtTask.result as? String {
-                return rtResult
-            }
-            return nil
-        }.value
+        try await rtWaitForTask(rtPresignBox)
+        if let rtError = rtPresignTask.error {
+            throw RTOSSImageError.rtUploadFailed(rtError.localizedDescription)
+        }
+        let rtURLString: String?
+        if let rtResult = rtPresignTask.result as? URL {
+            rtURLString = rtResult.absoluteString
+        } else if let rtResult = rtPresignTask.result as? String {
+            rtURLString = rtResult
+        } else {
+            rtURLString = nil
+        }
         let rtURL = rtURLString.flatMap(URL.init(string:))
         guard let rtURL else { throw RTOSSImageError.rtPresignFailed }
         return rtURL
     }
 
+    private func rtWaitForTask(_ rtBox: RTOSSTaskBox) async throws {
+        // 轮询而不是阻塞等待，避免 OSS 网络异常时无限挂起。
+        for _ in 0..<80 {
+            if rtBox.rtTask.isCompleted { return }
+            try await Task.sleep(nanoseconds: 500_000_000)
+        }
+        throw RTOSSImageError.rtUploadFailed("上传超时，请重试")
+    }
+
     private func rtSTSConfiguration() async throws -> RTOSSConfiguration {
-        if let rtCachedConfiguration, rtCachedConfiguration.1.timeIntervalSinceNow > 60 {
+        if let rtCachedConfiguration,
+           Date().timeIntervalSince(rtCachedConfiguration.1) < 300 {
             return rtCachedConfiguration.0
         }
         let rtGUID = UUID().uuidString.lowercased()

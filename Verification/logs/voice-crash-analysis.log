@@ -1,0 +1,13 @@
+Before fix (tap 语音/说话):
+EXC_BREAKPOINT / SIGTRAP
+_dispatch_assert_queue_fail
+dispatch_assert_queue
+swift_task_isCurrentExecutorImpl
+closure #1 in closure #1 in RTSpeechService.rtRequestPermissions()
+thunk for @escaping @callee_guaranteed (@unowned SFSpeechRecognizerAuthorizationStatus) -> ()
+__TCCAccessRequest_block_invoke_8
+__tccd_send_message_block_invoke
+_dispatch_mach_msg_async_reply_invoke
+Cause: the continuation-resuming closure was inferred @MainActor and was invoked by the TCC callback on a background queue; Swift runtime asserted the missing main executor.
+Fix: request Speech/Microphone permissions in nonisolated static async wrappers; create the audio tap and recognition result callbacks via nonisolated static factories; hop to MainActor only after entering the Task. Also synchronize the speech request pointer and validate sampleRate/channelCount before installTap.
+After fix: RTUITests/testVoiceButtonStartStopDoesNotCrash passed (15.0s), no new Reference_Translator_litao crash report.

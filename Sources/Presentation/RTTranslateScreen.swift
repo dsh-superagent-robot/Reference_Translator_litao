@@ -275,7 +275,11 @@ struct RTTranslateScreen: View {
                 RTInputTool(rtIcon: "camera.fill", rtTitle: "相机") {
                     rtEnvironment.rtPath.append(.rtCamera)
                 }
-                RTInputTool(rtIcon: rtSpeech.rtIsRecording ? "stop.circle.fill" : "mic.fill", rtTitle: rtSpeech.rtIsRecording ? "停止" : "说话") {
+                RTInputTool(
+                    rtIcon: rtSpeech.rtIsRecording ? "stop.circle.fill" : "mic.fill",
+                    rtTitle: rtSpeech.rtIsRecording ? "停止" : "说话",
+                    rtAccessibilityID: "translate.mic"
+                ) {
                     if rtSpeech.rtIsRecording {
                         rtSpeech.rtStop()
                     } else {
@@ -692,7 +696,15 @@ private struct RTInputTool: View {
     @Environment(\.rtTheme) private var rtTheme
     let rtIcon: String
     let rtTitle: String
+    var rtAccessibilityID: String?
     let rtAction: () -> Void
+
+    init(rtIcon: String, rtTitle: String, rtAccessibilityID: String? = nil, rtAction: @escaping () -> Void) {
+        self.rtIcon = rtIcon
+        self.rtTitle = rtTitle
+        self.rtAccessibilityID = rtAccessibilityID
+        self.rtAction = rtAction
+    }
 
     var body: some View {
         Button(action: rtAction) {
@@ -708,6 +720,7 @@ private struct RTInputTool: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier(rtAccessibilityID ?? "")
     }
 }
 

@@ -198,4 +198,30 @@ final class RTUITests: XCTestCase {
             rtApp.alerts.firstMatch.buttons.element(boundBy: 0).tap()
         }
     }
+
+    func testVoiceButtonStartStopDoesNotCrash() {
+        let rtApp = rtLaunch()
+        rtApp.buttons["home.text"].tap()
+        XCTAssertTrue(rtApp.buttons["translate.mic"].waitForExistence(timeout: 8))
+        let rtMonitor = addUIInterruptionMonitor(withDescription: "语音权限") { rtAlert in
+            for rtLabel in ["好", "允许", "OK", "Allow"] {
+                let rtButton = rtAlert.buttons[rtLabel]
+                if rtButton.exists {
+                    rtButton.tap()
+                    return true
+                }
+            }
+            return false
+        }
+        rtApp.buttons["translate.mic"].tap()
+        rtApp.tap()
+        sleep(4)
+        XCTAssertEqual(rtApp.state, .runningForeground, "点击语音按钮后应用不应崩溃")
+        if rtApp.buttons["translate.mic"].waitForExistence(timeout: 3) {
+            rtApp.buttons["translate.mic"].tap()
+            sleep(1)
+        }
+        XCTAssertEqual(rtApp.state, .runningForeground)
+        removeUIInterruptionMonitor(rtMonitor)
+    }
 }
