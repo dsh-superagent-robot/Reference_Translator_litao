@@ -1,6 +1,18 @@
 {
-  "sourceCommit": "45a6afade99519022a7645d320a872b0998e8273",
+  "sourceCommit": "db5b5040c212285fd94c5dff16fbbb55d16cc319",
   "checks": [
+    {
+      "id": "voice-button-crash-fix",
+      "kind": "runtime",
+      "requirement": "点击语音按钮不得崩溃；权限/TCC 后台回调与音频采集满足 AGENTS.md 并发隔离要求",
+      "status": "passed",
+      "evidence": [
+        "Verification/logs/voice-crash-analysis.log",
+        "Verification/logs/voice-crash-before.ips",
+        "Verification/logs/ui-tests.log"
+      ],
+      "reason": "修复前 SIGTRAP 栈为 _dispatch_assert_queue_fail → swift_task_isCurrentExecutorImpl → RTSpeechService.rtRequestPermissions；修复后 testVoiceButtonStartStopDoesNotCrash 在重置全部权限后实际点击开始/停止并通过"
+    },
     {
       "id": "build-simulator",
       "kind": "build",
