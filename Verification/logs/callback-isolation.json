@@ -1,0 +1,8 @@
+{
+  "check": "callback-isolation",
+  "standard": "AGENTS.md §16 Swift 并发与回调隔离",
+  "files": 40,
+  "status": "passed",
+  "errors": [],
+  "warnings": []
+}
